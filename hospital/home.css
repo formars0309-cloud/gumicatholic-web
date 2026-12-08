@@ -1,0 +1,197 @@
+/* 요양병원 대문 전용(2026-12-09 개편). hospital.css는 요양원·재가·안내 페이지가 함께 쓰므로 고치지 않고,
+   hospital/index.html에서만 이 파일을 뒤에 얹는다. 화면 전환·움직임 연출은 넣지 않는다. */
+html{scroll-behavior:auto}
+body.home{--wrap:1080px;--accent:#80603f;--rule:#e3d5c1;font-size:17px;line-height:1.7}
+.home h1,.home h2,.home h3,.home h4{text-wrap:balance}
+.home [id]{scroll-margin-top:76px}
+
+/* ---------- 윗줄 ---------- */
+.home .top{background:var(--ivory);border-bottom:1px solid var(--rule)}
+.home .top-in{max-width:var(--wrap);margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:28px}
+.home .top .sites{position:static;height:auto;padding:0;background:none;border:0;backdrop-filter:none;display:block}
+.home .top .sites-home{gap:11px;font-size:20px;font-weight:700;color:var(--ink);letter-spacing:0;line-height:1.2}
+.home .top .sites-home img{width:44px;height:44px;border-radius:50%}
+.home .top .sites-home span:last-child{display:inline;text-decoration:none}
+.home .top .sites-home b{font-weight:500;color:var(--ink-2);margin-left:1px}
+.home .top .gnb{position:static;margin:0 0 0 auto;display:flex;gap:26px;border:0;font-size:16px}
+.home .top .gnb a{flex:none;padding:6px 0;border:0}
+.home .top .gnb a:hover{text-decoration:underline;text-underline-offset:6px;color:var(--ink)}
+.home .top .head-tel{position:static;font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);white-space:nowrap}
+.home .head-tel small{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--muted);margin-right:4px}
+
+/* ---------- 첫 화면: 상황 고르기 ---------- */
+.home .start{background:linear-gradient(115deg,#fbf6ee 0%,#f6efe3 55%,#f0e6d6 100%);border-bottom:1px solid #d8bf9f}
+.home .start-in{max-width:var(--wrap);margin:0 auto;padding:36px 24px 40px;display:grid;column-gap:56px;
+  grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"title photo" "pick photo" "act photo";grid-template-rows:auto auto 1fr}
+.home .start-title{grid-area:title}
+.home .start h1{margin:0;font-family:var(--serif);font-size:42px;line-height:1.3;letter-spacing:-.04em}
+.home .start h1 br{display:none}
+.home .lead{margin:6px 0 0;font-size:18px;color:var(--ink-2)}
+.home .seal{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.home .seal svg{flex:none;width:20px;height:20px;fill:#8a6a3f}
+.home .seal b{font-weight:600}
+.home .seal small{font-size:13px;color:var(--muted);white-space:nowrap}
+.home .pick{grid-area:pick;margin-top:26px}
+.home .pick h2{margin:0 0 12px;font-family:var(--serif);font-size:19px;font-weight:700}
+.home .pick ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.home .pick a{display:flex;flex-direction:column;justify-content:space-between;gap:10px;height:100%;min-height:112px;padding:15px 16px 13px;
+  background:#fffdf9;border:1px solid #d5bd9c;border-radius:12px;text-decoration:none;box-shadow:0 2px 0 #e6d6bf}
+.home .pick a:hover{border-color:var(--btn);background:#fff}
+.home .pick b{font-family:var(--serif);font-size:17.5px;line-height:1.45;letter-spacing:-.02em}
+.home .pick span{font-size:14px;line-height:1.4;color:var(--accent)}
+.home .start-act{grid-area:act;display:flex;align-items:center;gap:22px;margin-top:24px;align-self:start}
+.home .start-cta{flex:none;padding:15px 40px;border:0;border-radius:999px;background:linear-gradient(180deg,#826650,#6c523e);color:#fff;font:500 18px/1.4 var(--serif);cursor:pointer}
+.home .start-cta:hover{filter:brightness(1.08)}
+.home .start-act p{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+.home .start-act b{display:block;font-family:var(--serif);font-size:17px;color:var(--ink)}
+.home .start-photo{grid-area:photo;margin:0;display:flex;flex-direction:column}
+.home .start-photo img{flex:1;width:100%;height:0;min-height:420px;object-fit:cover;border:10px solid #f1e4d0;border-bottom:0;
+  border-radius:200px 200px 0 0;box-shadow:0 0 0 1px #d9c2a1}
+.home .start-photo figcaption{padding-top:9px;font-size:14px;color:var(--muted);text-align:center;border-top:1px solid #d9c2a1}
+
+/* ---------- 본문 공통 ---------- */
+.home .more{max-width:var(--wrap);padding:0 24px 40px}
+.home .sec{padding:64px 0;border-top:1px solid var(--rule)}
+.home .more>.sec:first-child{border-top:0}
+.home .sec-head{max-width:680px;margin:0 0 28px}
+.home .sec h2{font-size:30px}
+.home .sec-head>p{margin:10px 0 0;font-size:17px}
+.home .more-link{margin:16px 0 0;font-size:16px}
+.home .more-link a{font-weight:600;text-underline-offset:4px;text-decoration-color:#bf9f77}
+
+/* ---------- 요약표 ---------- */
+.home .facts-table{margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;border-top:2px solid var(--ink)}
+.home .facts-table>div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;padding:17px 0 16px;border-bottom:1px solid var(--rule)}
+.home .facts-table dt{font-size:15px;font-weight:600;color:var(--accent);padding-top:2px}
+.home .facts-table dd{margin:0;font-size:17.5px;font-weight:600;line-height:1.6}
+.home .facts-table small{display:block;margin-top:4px;font-size:14.5px;font-weight:400;line-height:1.65;color:var(--ink-2)}
+.home .facts-table a{text-underline-offset:4px;text-decoration-color:#bf9f77}
+
+/* ---------- 문답·접는 안내 ---------- */
+.home .qa{border-top:2px solid var(--ink)}
+.home .q-group{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 32px;border-bottom:1px solid #c9ad88}
+.home .q-group:last-child{border-bottom:0}
+.home .q-group>h3{margin:0;padding:19px 0 0;font-family:var(--serif);font-size:19px;color:var(--accent)}
+.home .q-list>details:last-child{border-bottom:0}
+.home summary{padding:18px 40px 18px 0;font-size:17.5px;line-height:1.55}
+.home summary::after{top:14px}
+.home details p{margin:0 0 16px}
+.home details[open]>summary{color:var(--ink)}
+.home .fold>summary{font-weight:600}
+.home .fold-body{padding:2px 0 14px;color:var(--ink-2)}
+.home .fold-body h4{margin:14px 0 4px;font-family:var(--serif);font-size:17px;color:var(--ink)}
+.home .q-list .fold>summary{color:var(--ink-2)}
+.home .q-list .more-link{margin:12px 0 18px}
+.home .fold-body ul{margin:0 0 16px;padding-left:1.1em}
+.home .fold-body li{margin:0 0 6px}
+.home .fold-body .cost-note,.home .fold-body small{font-size:14.5px;color:var(--muted)}
+
+/* ---------- 상담부터 입원까지 ---------- */
+.home .steps span{font-size:26px;color:var(--accent)}
+.home .steps h3{margin:6px 0 8px;font-size:19px}
+.home .steps p{font-size:16px;line-height:1.75}
+.home .steps p+p{margin-top:.6em}
+.home .bring{margin:24px 0 0;padding:16px 20px;background:var(--ivory);border:1px solid var(--rule);border-radius:12px}
+.home .bring b{margin-right:10px;font-family:var(--serif)}
+.home .admission-action .c-open{max-width:420px}
+
+.home .opening-note{margin:24px 0 0;padding:16px 20px;border:1px solid #dac7ac;border-radius:12px;background:#f6eee1;color:var(--ink-2)}
+
+/* ---------- 더 확인할 것 ---------- */
+.home .extra .sec-head+.fold{border-top:2px solid var(--ink)}
+.home .people,.home .partner-block{margin-top:48px}
+.home .extra h3{margin:0 0 4px;font-family:var(--serif);font-size:22px}
+.home .extra .people>p,.home .partner-block>p{margin:0 0 20px;color:var(--ink-2)}
+.home .extra .people>.more-link{margin:18px 0 0}
+.home .partners{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.home .partners li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:16px 10px 12px;background:#fffdf9;border:1px solid var(--rule);border-radius:12px;text-align:center}
+.home .partners img{height:44px;width:auto;max-width:90%;object-fit:contain;margin:auto 0}
+.home .partners .logo-cha{height:28px}.home .partners .logo-sch{height:32px}
+.home .partners b{font-size:15px;font-weight:600;line-height:1.4}
+
+.home .contact-kicker{margin:0 0 8px;font-size:15px;font-weight:600;color:var(--accent)}
+
+/* PC 양옆 여백 안내판: 본문 폭(1080px) 바깥이 150px 이상일 때만 보인다 */
+@media (min-width:900px) and (min-height:640px){
+  .home .rail{--gut:calc((100vw - var(--wrap))/2 - 6px);top:96px}
+}
+
+/* ---------- 태블릿·휴대전화 ---------- */
+@media (max-width:899px){
+  body.home{padding-bottom:84px}
+  .home [id]{scroll-margin-top:60px}
+  .home .top-in{display:grid;grid-template-columns:1fr auto;gap:8px 10px;padding:10px 18px 0}
+  .home .top .sites-home{font-size:17px;gap:8px}
+  .home .top .sites-home img{width:36px;height:36px}
+  .home .top .head-tel{grid-column:2;grid-row:1;align-self:center;font-size:16px}
+  .home .head-tel small{display:none}
+  .home .top .gnb{grid-column:1/-1;justify-content:space-between;gap:0;margin:0;border-top:1px solid var(--rule);font-size:15px}
+  .home .top .gnb a{padding:9px 0}
+  .home .start-in{padding:12px 18px 20px;grid-template-columns:minmax(0,1fr);grid-template-areas:"photo" "title" "pick" "act";grid-template-rows:none}
+  .home .start-photo{position:relative;margin:0 0 14px}
+  .home .start-photo img{flex:none;height:128px;min-height:0;object-position:center 42%;border:0;border-radius:14px;box-shadow:0 0 0 1px #d9c2a1}
+  .home .start-photo figcaption{position:absolute;right:8px;bottom:8px;padding:2px 9px;border:0;border-radius:6px;background:#fbf6eef0;color:var(--ink);font-size:13px}
+  .home .start h1{font-size:clamp(26px,7.8vw,38px)}
+  .home .lead{margin-top:4px;font-size:16px}
+  .home .seal{margin-top:4px;font-size:14px;gap:6px}
+  .home .seal svg{width:17px;height:17px}
+  .home .seal small{font-size:13px}
+  .home .pick{margin-top:14px}
+  .home .pick h2{font-size:17px;margin-bottom:8px}
+  .home .pick ul{grid-template-columns:1fr 1fr;gap:8px}
+  .home .pick a{min-height:84px;padding:10px 12px 9px;gap:4px}
+  .home .pick b{font-size:16px;line-height:1.4}
+  .home .pick span{font-size:14px}
+  .home .start-act{display:block;margin-top:16px;text-align:center}
+  .home .start-cta{display:none}
+  .home .more{padding:0 18px 24px}
+  .home .sec{padding:44px 0}
+  .home .sec-head{margin-bottom:20px}
+  .home .sec h2{font-size:25px}
+  .home .facts-table{grid-template-columns:minmax(0,1fr)}
+  .home .facts-table>div{grid-template-columns:76px minmax(0,1fr);gap:10px;padding:13px 0 12px}
+  .home .facts-table dd{font-size:16.5px}
+  .home .q-group{grid-template-columns:minmax(0,1fr)}
+  .home .q-group>h3{padding-top:22px;font-size:17px}
+  .home summary{font-size:16.5px;padding-top:15px;padding-bottom:15px}
+  .home summary::after{top:11px}
+  .home .steps{grid-template-columns:1fr}
+  .home .steps li,.home .steps li+li{display:grid;grid-template-columns:34px minmax(0,1fr);padding:16px 0}
+  .home .steps li>*{grid-column:2}
+  .home .steps li>span{grid-column:1;grid-row:1/span 3;font-size:22px;line-height:1.3}
+  .home .steps h3{margin-top:2px}
+  .home .partners{grid-template-columns:1fr 1fr}
+  .home .partners li:last-child{grid-column:1/-1}
+  .home .people .staff{grid-template-columns:minmax(0,1fr);gap:16px}
+  .home .people .staff figure{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:start}
+  .home .people .staff img{border-radius:12px}
+  .home .people .staff figcaption{margin:0}
+  .home .people .staff b{margin-top:0}
+  .home .people .staff small{margin-top:3px;line-height:1.5}
+  .home .mbar{left:0;right:0;bottom:0;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fbf6eef5;border-top:1px solid #d8bf9f}
+  .home .mbar button,.home .mbar a{box-shadow:none;border-radius:12px}
+  .home .mbar a{padding:0 15px;white-space:nowrap}
+  .home .mbar .mbar-way{background:#fffdf9;border:1px solid #d5bd9c}
+}
+
+/* 읽기 편한 최소 크기와 대비 */
+.home .nw{white-space:nowrap}
+.home .foot .note,.home .floors-note{font-size:14px;color:#6f5c4b}
+.home .facts-table small a{display:inline-block;padding:6px 0}
+.home .more.more-foot{padding-top:0}
+
+/* 좁은 PC·태블릿: 사진을 줄여 상황 카드 폭을 확보한다 */
+@media (min-width:900px) and (max-width:1079px){
+  .home .start-in{grid-template-columns:minmax(0,1fr) 290px;column-gap:28px}
+  .home .pick a{padding:13px 11px 12px}
+  .home .pick b{font-size:16px}
+  .home .top .gnb{gap:18px}
+}
+/* 아주 좁은 휴대전화: 병원명과 전화번호가 겹치지 않게 */
+@media (max-width:359px){
+  .home .top-in{padding-left:12px;padding-right:12px}
+  .home .top .sites-home{font-size:15px;gap:6px}
+  .home .top .sites-home img{width:30px;height:30px}
+  .home .top .head-tel{font-size:14px}
+  .home .pick b{font-size:15px}
+}
