@@ -121,7 +121,7 @@ br.m{display:none}
     background:#fffdf8;border:1px solid #d7bd8f;color:#5a3f22;font-size:12px;font-weight:600;backdrop-filter:none;letter-spacing:-.01em}
   .seal svg{width:15px;height:15px;fill:#c49a52}
   .seal svg path+path{stroke:#fffaf3}
-  .label em{grid-area:em;justify-self:end;margin:0;font-size:12.5px;font-weight:500;color:#8a6a45;white-space:nowrap}
+  .label em{grid-area:em;justify-self:end;display:grid;align-content:center;min-height:22px;margin:0;font-size:12.5px;font-weight:500;color:#8a6a45;white-space:nowrap}
 
   .m-consult{display:flex;align-items:center;justify-content:center;height:56px;margin-top:12px;border-radius:14px;
     background:linear-gradient(180deg,#d2ac66,#b88f4c);color:#2f2016;font-family:var(--sans);font-size:18px;font-weight:700;letter-spacing:.02em;
