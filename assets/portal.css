@@ -37,13 +37,10 @@ br.m{display:none}
 .label{position:absolute;left:0;right:0;top:64.4%;display:flex;flex-direction:column;align-items:center;text-shadow:0 1px 10px #2a1a0c99}
 .label b{font-size:calc(2.05 * var(--portal-unit));font-weight:500;line-height:1.2}
 .label small{margin-top:calc(.75 * var(--portal-unit));font-size:calc(1.1 * var(--portal-unit));font-weight:400}
-.label i{display:grid;place-items:center;width:calc(2.8 * var(--portal-unit));height:calc(2.8 * var(--portal-unit));margin-top:calc(1.45 * var(--portal-unit));border:1.5px solid #fff3dccc;border-radius:50%;
-  font-family:var(--sans);font-style:normal;font-size:calc(1.3 * var(--portal-unit));transition:background .25s}
-.arch:hover i{background:#fff4d833}
-.label em{margin-top:calc(.45 * var(--portal-unit));font-family:var(--sans);font-style:normal;font-size:calc(.94 * var(--portal-unit));font-weight:500}
+.label em{margin-top:calc(1.45 * var(--portal-unit));font-family:var(--sans);font-style:normal;font-size:calc(.94 * var(--portal-unit));font-weight:500}
 
 
-@media (prefers-reduced-motion:reduce){.arch,.label i{transition:none}}
+@media (prefers-reduced-motion:reduce){.arch{transition:none}}
 .menu .menu-consult{padding:calc(.3 * var(--portal-unit)) calc(.9 * var(--portal-unit));margin-top:calc(-.3 * var(--portal-unit));border:1px solid #fff3dccc;border-radius:999px;background:#fff4d81f}
 
 
@@ -117,7 +114,7 @@ br.m{display:none}
     box-shadow:0 10px 26px #2a1a0c38,inset 0 1px 0 #fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
   .arch:hover,.arch:focus-visible{outline:2px solid #fff0ce;outline-offset:2px;background:#fffaf2}
   .arch:active{transform:scale(.99)}
-  .label{display:grid;grid-template-columns:1fr auto 22px;grid-template-areas:"b seal seal" "s em i";align-items:center;column-gap:6px;row-gap:5px;text-shadow:none}
+  .label{display:grid;grid-template-columns:1fr auto;grid-template-areas:"b seal" "s em";align-items:center;column-gap:6px;row-gap:5px;text-shadow:none}
   .label b{grid-area:b;font-size:21px;font-weight:600;line-height:1.25;color:#2f2016}
   .label small{grid-area:s;margin:0;font-family:var(--sans);font-size:14.5px;color:#5c4636;white-space:nowrap}
   .seal{grid-area:seal;justify-self:end;transform:none;margin:0;padding:3px 9px 3px 5px;gap:4px;border-radius:999px;
@@ -125,8 +122,6 @@ br.m{display:none}
   .seal svg{width:15px;height:15px;fill:#c49a52}
   .seal svg path+path{stroke:#fffaf3}
   .label em{grid-area:em;justify-self:end;margin:0;font-size:12.5px;font-weight:500;color:#8a6a45;white-space:nowrap}
-  .label i{grid-area:i;width:22px;height:22px;margin:0;border:0;font-size:16px;color:#8a6a45}
-  .arch:hover i{background:none}
 
   .m-consult{display:flex;align-items:center;justify-content:center;height:56px;margin-top:12px;border-radius:14px;
     background:linear-gradient(180deg,#d2ac66,#b88f4c);color:#2f2016;font-family:var(--sans);font-size:18px;font-weight:700;letter-spacing:.02em;
@@ -146,7 +141,7 @@ br.m{display:none}
   .label b{font-size:19px}.label small{font-size:13.5px}.label em{font-size:11.5px}
 }
 @media (max-width:359px){
-  .label{grid-template-areas:"b b b" "seal seal seal" "s em i"}
+  .label{grid-template-areas:"b b" "seal seal" "s em"}
   .seal{justify-self:start}
   .label small{white-space:normal}
 }
@@ -158,7 +153,7 @@ br.m{display:none}
   .portal::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--svh,1svh)*100);z-index:-1;
     background:linear-gradient(180deg,#7b6b5800 82%,#7b6b58 100%),url(portal-mobile-bg-v3.jpg) center top/cover no-repeat}
   .intro{position:relative;min-height:calc(var(--svh,1svh)*100 - 64px);margin-top:0;padding-top:clamp(56px,calc(var(--svh,1svh)*13),120px)}
-  .intro::after{content:"아래로 내려 병원을 둘러보세요  ↓";position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));
+  .intro::after{content:"아래로 내려 병원을 둘러보세요";position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));
     font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.02em;white-space:pre;color:#fff6e6;
     text-shadow:0 1px 3px #3a2814cc,0 1px 12px #3a2814aa}
   .arches{margin-top:24px;padding-top:0}
@@ -192,7 +187,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .stage,.portal,.top,.intro,.arches,.arch,.label{min-width:0;max-width:100%}
   .portal{width:100%;overflow-wrap:anywhere}
   .intro h1{white-space:normal;overflow-wrap:anywhere}
-  .label{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 22px;grid-template-areas:"b b b" "seal seal seal" "s em i"}
+  .label{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"b b" "seal seal" "s em"}
   .seal{justify-self:start}
   .label>*{min-width:0}
   .seal{max-width:100%;white-space:normal}
