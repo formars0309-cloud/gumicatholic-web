@@ -39,6 +39,10 @@ body.home{--wrap:1080px;--accent:#80603f;--rule:#e3d5c1;font-size:17px;line-heig
 .home .pick a:hover{border-color:var(--btn);background:#fff}
 .home .pick b{font-family:var(--serif);font-size:17.5px;line-height:1.45;letter-spacing:-.02em}
 .home .pick span{font-size:14px;line-height:1.4;color:var(--accent)}
+/* 카드가 홀수면 마지막 카드는 한 줄 전체를 쓴다 */
+.home .pick li:last-child:nth-child(odd){grid-column:1/-1}
+.home .pick li:last-child:nth-child(odd) a{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:60px}
+.home .pick li:last-child:nth-child(odd) br{display:none}
 .home .start-act{grid-area:act;display:flex;align-items:center;gap:22px;margin-top:24px;align-self:start}
 .home .start-cta{flex:none;padding:15px 40px;border:0;border-radius:999px;background:linear-gradient(180deg,#826650,#6c523e);color:#fff;font:500 18px/1.4 var(--serif);cursor:pointer}
 .home .start-cta:hover{filter:brightness(1.08)}
