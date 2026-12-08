@@ -26,7 +26,7 @@
 /* 함께 운영하는 돌봄 기관 카드. 2026-10-17 병원 CSS에서 빠진 규칙(a6978a5)을 쓰는 페이지로 옮김 */
 .family p{margin:12px 0 22px;font-size:17px;color:var(--ink-2)}
 /* 다른 기관: 기관마다 카드 하나. 홈페이지 이동(주)과 전화(보조)를 모양으로 구분한다 */
-.family-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.family-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px}
 .fam{padding:22px 24px 12px;border:1px solid #e3d3bd;border-radius:16px;background:#fffaf3}
 .fam h3{margin:0;font-family:var(--serif);font-size:20px;font-weight:700;color:var(--ink)}
 .family .fam p{margin:6px 0 6px;font-size:15px;color:var(--ink-2)}
