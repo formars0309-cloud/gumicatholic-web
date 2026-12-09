@@ -48,6 +48,9 @@ body.home{--wrap:1080px;--accent:#80603f;--rule:#e3d5c1;font-size:17px;line-heig
 .home .start-cta:hover{filter:brightness(1.08)}
 .home .start-act p{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
 .home .start-act b{display:block;font-family:var(--serif);font-size:17px;color:var(--ink)}
+/* WebP용 picture 상자는 배치에서 빼서 img가 예전 자리 그대로 놓이게 한다 */
+.home .top .sites-home picture,.home .start-photo picture{display:contents}
+.home picture source{display:none}
 .home .start-photo{grid-area:photo;margin:0;display:flex;flex-direction:column}
 .home .start-photo img{flex:1;width:100%;height:0;min-height:420px;object-fit:cover;border:10px solid #f1e4d0;border-bottom:0;
   border-radius:200px 200px 0 0;box-shadow:0 0 0 1px #d9c2a1}
@@ -92,6 +95,7 @@ body.home{--wrap:1080px;--accent:#80603f;--rule:#e3d5c1;font-size:17px;line-heig
 
 /* ---------- 상담부터 입원까지 ---------- */
 .home .steps span{font-size:26px;color:var(--accent)}
+.home .steps span.nw{font:inherit;color:inherit}
 .home .steps h3{margin:6px 0 8px;font-size:19px}
 .home .steps p{font-size:16px;line-height:1.75}
 .home .steps p+p{margin-top:.6em}
