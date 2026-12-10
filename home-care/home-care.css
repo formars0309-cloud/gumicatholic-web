@@ -1,23 +1,152 @@
-/* 재가센터: 요양병원 페이지(../hospital/hospital.css)의 틀을 그대로 쓰고 필요한 부분만 바꾼다.
-   PC 배경(hero-bg.jpg)은 병원 배경의 아치 속에 동네 풍경을 합성한 것이라 아치 이미지를 따로 얹지 않는다. */
-.board{background-image:url(hero-bg.jpg)}
-.hero h1{font-size:4.45cqw}
-.brand small{letter-spacing:.14em}
-.facts .big{font-size:3.1cqw}
-.foot .note{font-size:13px;color:#9a8a78}
-@media (min-width:900px){.arch{display:none}}
+/* 재가센터 대문(2026-12-10 개편, 시안 A 상황으로 고르기).
+   ../hospital/hospital.css 위에 얹는다. 공용 파일은 고치지 않고, 첫 화면 판(.board·.head·.hero)은 쓰지 않는다.
+   body.d 아래 d- 이름이 쪽 공통 틀, a- 이름이 첫 화면·요약표다. 화면 전환·움직임 연출은 넣지 않는다.
+   사진은 img/의 WebP(640px 안팎)를 쓴다. 이전 대문 규칙은 커밋 730adad 이전 판에 있다. */
+html{scroll-behavior:auto}
+body.d{--wrap:1080px;--accent:#80603f;--rule:#e3d5c1;font-size:17px;line-height:1.7}
+.d h1,.d h2,.d h3{text-wrap:balance}
+.d [id]{scroll-margin-top:24px}
+.d picture{display:contents}
+
+/* 기관 바로가기 */
+/* hospital.css의 .sites(첫 화면 판 위에 겹치는 띠)를 이 쪽에서는 보통 줄로 되돌린다 */
+body.d .sites{position:static;z-index:auto;height:auto;max-width:var(--wrap);margin:0 auto;padding:10px 24px 0;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;font-family:inherit;background:none;backdrop-filter:none;border-bottom:0}
+.d-home{font-family:var(--serif);font-size:14px;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.d-home:hover{text-decoration:underline;text-underline-offset:4px}
+.d-tabs{display:flex;gap:2px;padding:3px;border-radius:999px;background:#fffaf3;border:1px solid #e0cfb7}
+.d-tabs a{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;text-decoration:none;color:var(--ink-2);font-size:14px;font-weight:500;white-space:nowrap}
+.d-tabs a:hover{background:#f0e4d3}
+.d-tabs a[aria-current]{background:#6f5440;color:#fff}
+
+/* 윗줄: 기관 이름·메뉴·대표전화 */
+.d-top{border-bottom:1px solid var(--rule)}
+.d-top-in{max-width:var(--wrap);margin:0 auto;padding:12px 24px 14px;display:flex;align-items:center;gap:28px}
+.d-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.d-brand img{width:44px;height:44px}
+.d-brand span{display:flex;flex-direction:column;font-family:var(--serif);line-height:1.25}
+.d-brand b{font-size:20px;font-weight:700}
+.d-brand small{font-size:13px;font-weight:500;letter-spacing:.12em;color:var(--ink-2)}
+.d-gnb{margin-left:auto;display:flex;gap:26px;font-size:16px}
+.d-gnb a{padding:6px 0;text-decoration:none}
+.d-gnb a:hover{text-decoration:underline;text-underline-offset:6px}
+.d-tel{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.d-tel small{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--muted);margin-right:4px}
+
+/* 본문 공통 */
+.d .more{max-width:var(--wrap);padding:0 24px 40px}
+.d .sec{padding:64px 0}
+.d .more>.sec:first-child{border-top:0}
+.d .sec-head{max-width:680px;margin:0 0 28px}
+.d .sec h2{font-size:30px}
+.d .sec-head>p:not(.eyebrow){margin:10px 0 0;font-size:17px}
+.d-link{margin:18px 0 0;font-size:16px}
+.d-link a{font-weight:600;text-underline-offset:4px;text-decoration-color:#bf9f77}
+
+/* 아직 모르는 값: 현장에서 채울 칸 */
+.fill{display:inline-block;padding:0 8px;border:1px dashed #a8845c;border-radius:6px;background:#fff6e6;color:#7a5530;font-weight:600;font-size:.9em;line-height:1.7}
+/* 실제 사진이 아직 없는 자리 */
+.ph{margin:0}
+.ph div{display:grid;place-items:center;aspect-ratio:4/3;padding:18px;border-radius:14px;background:#d8d4ce;color:#4f4942;font-size:15px;line-height:1.55;text-align:center}
+.ph figcaption{margin-top:10px;font-size:16px;font-weight:600;color:var(--ink)}
+
+/* 문답 */
+.d .qa details p{font-size:17px}
+.d .qa details p small{font-size:14px;color:var(--muted)}
+.d .qa summary{font-size:18.5px}
+
+/* 둘러보기 사진: 원본 대신 640px WebP */
+.d .tour-grid img{background:#e9dfd1}
+
+/* 상담·오시는 길 */
+.d .contact .place-photo img{border-radius:12px}
+
+/* 바닥 */
+.d .foot .note{font-size:13px;color:#86735f}
+
 @media (max-width:899px){
-  .board{background-image:url(../hospital/hero-bg-mobile-v2.jpg)}
-  .hero h1{font-size:clamp(34px,9.4vw,48px)}
-  .facts .big{font-size:28px}
+  body.d .sites{padding:8px 14px 0}
+  .d-home{font-size:13px}
+  .d-tabs a{padding:5px 10px;font-size:13px;gap:5px}
+  .d-top-in{padding:10px 16px 12px;gap:12px}
+  .d-brand{gap:8px}
+  .d-brand img{width:38px;height:38px}
+  .d-brand b{font-size:17px}
+  .d-brand small{font-size:12px;letter-spacing:.06em}
+  .d-gnb{display:none}
+  .d-tel{margin-left:auto;font-size:15px}
+  .d-tel small{display:none}
+  .d .more{padding:0 20px 110px}
+  .d .sec{padding:52px 0}
+  .d .sec h2{font-size:clamp(23px,6.6vw,28px)}
+  .d .qa summary{font-size:17.5px;padding:20px 40px 20px 0}
 }
+@media (max-width:360px){.d-home{display:none}body.d .sites{justify-content:center}}
+.d .contact .d-shared{margin:-4px 0 18px;font-size:14px;line-height:1.6;opacity:.85}
 
-.guide-link{margin:20px 0 0;text-align:center}
-.guide-link a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+/* 첫 화면: 가족의 상황을 고르면 아래 문답이 펼쳐진다(요양병원 개편과 같은 결) */
+.a-start{background:#f8f2e8;border-bottom:1px solid #d8bf9f}
+.a-start-in{max-width:var(--wrap);margin:0 auto;padding:36px 24px 40px;display:grid;column-gap:56px;
+  grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"title photo" "pick photo" "act photo";grid-template-rows:auto auto 1fr}
+.a-title{grid-area:title}
+.a-start h1{margin:0;font-family:var(--serif);font-size:42px;line-height:1.3;letter-spacing:-.04em}
+.a-lead{margin:8px 0 0;font-size:18px;color:var(--ink-2)}
+.a-seal{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:12px 0 0;padding:8px 14px;border-left:3px solid #9a7650;background:#fffaf2;font-size:15.5px;line-height:1.5}
+.a-seal b{font-weight:600}
+.a-seal small{font-size:13px;color:var(--muted)}
+.a-pick{grid-area:pick;margin-top:26px}
+.a-pick h2{margin:0 0 12px;font-family:var(--serif);font-size:19px;font-weight:700}
+.a-pick ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.a-pick a{display:flex;flex-direction:column;justify-content:space-between;gap:10px;height:100%;min-height:104px;padding:14px 16px 12px;
+  background:#fffdf9;border:1px solid #d5bd9c;border-radius:12px;text-decoration:none}
+.a-pick a:hover{border-color:var(--btn);background:#fff}
+.a-pick b{font-family:var(--serif);font-size:17px;line-height:1.45;letter-spacing:-.02em}
+.a-pick span{font-size:14px;line-height:1.4;color:var(--accent)}
+.a-act{grid-area:act;display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:24px;align-self:start}
+.a-cta{flex:none;padding:15px 40px;border:0;border-radius:999px;background:#6f5440;color:#fff;font:600 18px/1.4 var(--serif);cursor:pointer}
+.a-cta:hover{background:#5d4534}
+.a-call{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.a-call svg{width:22px;height:22px;fill:#8a6a3f;flex:none}
+.a-call span{display:flex;flex-direction:column;line-height:1.3}
+.a-call b{font-family:var(--serif);font-size:21px}
+.a-call small{font-size:13.5px;color:var(--muted)}
+.a-act-note{flex-basis:100%;margin:0;font-size:14.5px;color:var(--ink-2)}
+.a-photo{grid-area:photo;margin:0;display:flex;flex-direction:column}
+.a-photo img{flex:1;width:100%;height:0;min-height:420px;object-fit:cover;border:10px solid #f1e4d0;border-bottom:0;border-radius:200px 200px 0 0;box-shadow:0 0 0 1px #d9c2a1}
+.a-photo figcaption{padding-top:9px;font-size:14px;color:var(--muted);text-align:center;border-top:1px solid #d9c2a1}
 
-.scene-caption{position:absolute;left:49.25%;top:72%;width:35.1%;margin:0;text-align:center;font-size:clamp(12px,1cqw,16px);line-height:1.5;color:#5e4634}
-@media(max-width:899px){.scene-caption{position:static;width:auto;margin:10px 0 0;font-size:12px}}
+/* 요약표 */
+.a-table{margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;border-top:2px solid var(--ink)}
+.a-table>div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;padding:16px 0 15px;border-bottom:1px solid var(--rule)}
+.a-table dt{font-size:15px;font-weight:600;color:var(--accent);padding-top:2px}
+.a-table dd{margin:0;font-size:17.5px;font-weight:600;line-height:1.6}
+.a-table small{display:block;margin-top:4px;font-size:14.5px;font-weight:400;line-height:1.65;color:var(--ink-2)}
+.a-table a{text-underline-offset:4px;text-decoration-color:#bf9f77}
+.d-a details[open]{background:#fffaf3}
+.d-a details[open] summary{color:var(--ink)}
 
+@media (max-width:899px){
+  .a-start-in{grid-template-columns:1fr;grid-template-areas:"title" "act" "pick" "photo";grid-template-rows:none;padding:22px 20px 28px}
+  .a-start h1{font-size:clamp(32px,9vw,40px)}
+  .a-lead{font-size:16px}
+  .a-seal{font-size:14.5px}
+  .a-act{margin-top:18px;gap:12px 16px}
+  .a-cta{flex:1 1 100%;padding:15px 20px}
+  .a-act-note{font-size:13.5px}
+  .a-pick{margin-top:24px}
+  .a-pick ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .a-pick a{min-height:92px;padding:12px 13px 11px}
+  .a-pick b{font-size:16px}
+  .a-pick span{font-size:13px}
+  .a-photo{margin-top:24px}
+  .a-photo img{height:auto;min-height:0;aspect-ratio:4/3;border-radius:120px 120px 0 0;border-width:8px}
+  .a-table{grid-template-columns:1fr}
+  .a-table>div{grid-template-columns:76px minmax(0,1fr);gap:10px}
+  .a-table dd{font-size:16.5px}
+}
+.a-lead span{white-space:nowrap}
+@media (max-width:899px){.a-lead span{display:block}}
+
+/* 오시는 길 사진, 함께 운영하는 기관 */
 .place-photo{margin:6px 0 0;max-width:300px}
 .place-photo img{display:block;width:100%;height:auto;border-radius:12px}
 .place-photo figcaption{margin:10px 0 18px;font-size:14px;line-height:1.6;color:var(--muted)}
