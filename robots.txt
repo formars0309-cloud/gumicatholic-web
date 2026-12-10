@@ -38,3 +38,5 @@ User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://gumicatholic.kr/sitemap.xml
+
+#DaumWebMasterTool:ef623f37f9b3583acebc7ead60d31febe425ed9af2708c17ef32b9538ce2b596:m1kAuN4/ycfn4VlxFsfN/g==
