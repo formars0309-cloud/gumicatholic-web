@@ -203,3 +203,42 @@ body.home{--wrap:1080px;--accent:#80603f;--rule:#e3d5c1;font-size:17px;line-heig
   .home .top .head-tel{font-size:14px}
   .home .pick b{font-size:15px}
 }
+
+/* ---------- 전화가 늘 보이게(2026-12-18 A안) ----------
+   PC는 머리글을 위에 붙여 어디서든 대표전화가 보이게 한다. 휴대전화는 아래 막대가 전화를 맡는다.
+   반응은 색만 바뀌는 즉시 반응이다. 움직임·전환·등장 효과는 넣지 않는다. */
+.home .top .head-tel{display:inline-flex;flex-direction:column;align-items:flex-end;justify-content:center;min-height:44px;
+  margin:-4px -10px;padding:4px 10px;border-radius:10px;text-decoration:none;line-height:1.25}
+.home .head-num{display:block}
+.home .head-hours{display:block;margin-top:2px;font-family:var(--sans);font-size:13px;font-weight:500;color:var(--muted)}
+.home .top .head-tel:hover{background:#efe2cf;color:#2a180d;text-decoration:none}
+.home .top .head-tel:active{background:#e2ccad;color:#2a180d}
+.home .top .head-tel:focus-visible{outline:3px solid #6c4a2c;outline-offset:2px;background:#efe2cf}
+.home .call .num:hover,.home .call .num:focus-visible{color:#f1d9b4;text-decoration:underline;text-underline-offset:6px}
+.home .call .num:active{color:#e2bf8c}
+.home .call .num:focus-visible{outline-color:#f1d9b4}
+.home .start-cta:active{filter:brightness(.88)}
+.home .start-cta:focus-visible{outline:3px solid #6c4a2c;outline-offset:3px}
+@media (min-width:900px){
+  .home .top{position:sticky;top:0;z-index:8}
+  .home [id]{scroll-margin-top:100px}
+}
+@media (max-width:899px){
+  .home .top .head-tel{margin:0 -8px 0 0;padding:2px 8px;font-size:16px}
+  .home .head-hours{margin-top:1px;font-size:12.5px}
+  /* 첫 화면의 상담 약속 줄이 아래 막대에 가리지 않게 상황 카드 위로 올린다 */
+  .home .start-in{grid-template-areas:"photo" "title" "act" "pick"}
+  .home .start-act{margin-top:10px;text-align:left}
+  .home .start-act p{font-size:14px;line-height:1.5}
+  .home .start-act b{display:block;font-size:15.5px}
+  .home .mbar .mbar-tel{display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.2;padding:0 12px}
+  .home .mbar .mbar-tel small{margin-top:2px;font-size:12px;font-weight:600;color:#5e4634}
+  .home .mbar button:hover{background:#3b2416}
+  .home .mbar button:active{background:#2a180d}
+  .home .mbar a:hover,.home .mbar a:active{background:#e8c895}
+  .home .mbar .mbar-way:hover,.home .mbar .mbar-way:active{background:#f1e4d0}
+  .home .mbar button:focus-visible,.home .mbar a:focus-visible{outline:3px solid #6c4a2c;outline-offset:2px}
+}
+@media (max-width:359px){
+  .home .head-hours{font-size:11.5px}
+}

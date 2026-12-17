@@ -1,0 +1,70 @@
+/* 요양병원 하위 페이지(인사말·투석 입원 안내·일반 입원 안내) 공통 머리글과 휴대전화 아래 막대.
+   요양병원 첫 페이지(home.css)의 머리글·막대와 같은 모양을 이 파일 하나로 옮겼다(2026-12-18 A안).
+   각 페이지의 인라인 스타일과 부딪치지 않게 이름을 htop·hbar로 따로 둔다.
+   반응은 색만 바뀌는 즉시 반응이다. 움직임·전환·등장 효과는 넣지 않는다. */
+.htop,.hbar{--h-ink:#3b2416;--h-ink-2:#5e4634;--h-muted:#7a6552;--h-rule:#e3d5c1;--h-ivory:#fbf6ee;
+  --h-serif:'Noto Serif KR','AppleMyungjo','Batang',serif;
+  --h-sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif}
+.htop *,.hbar *{box-sizing:border-box}
+.hskip{position:absolute;left:-9999px;top:8px;z-index:20;background:#fff;padding:8px 14px;color:var(--h-ink,#3b2416)}
+.hskip:focus{left:12px}
+
+/* ---------- 머리글 ---------- */
+.htop{position:sticky;top:0;z-index:8;background:var(--h-ivory);border-bottom:1px solid var(--h-rule);font-family:var(--h-sans);line-height:1.25}
+.htop-in{max-width:1080px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:28px}
+.htop-home{display:flex;align-items:center;gap:11px;font-family:var(--h-serif);font-size:20px;font-weight:700;color:var(--h-ink);text-decoration:none;letter-spacing:0;line-height:1.2}
+.htop-home picture{display:contents}
+.htop-home img{display:block;width:44px;height:44px;border-radius:50%}
+.htop-home b{font-weight:500;color:var(--h-ink-2);margin-left:1px}
+.htop-home:hover span{text-decoration:underline;text-underline-offset:4px}
+.hgnb{margin:0 0 0 auto;display:flex;gap:26px;font-family:var(--h-serif);font-size:16px}
+.hgnb a{flex:none;padding:6px 0;color:var(--h-ink-2);text-decoration:none}
+.hgnb a:hover,.hgnb a[aria-current]{color:var(--h-ink);text-decoration:underline;text-underline-offset:6px}
+.htel{display:inline-flex;flex-direction:column;align-items:flex-end;justify-content:center;min-height:44px;margin:-4px -10px;padding:4px 10px;
+  border-radius:10px;font-family:var(--h-serif);font-size:19px;font-weight:700;color:var(--h-ink);text-decoration:none;white-space:nowrap}
+.htel-num small{font-family:var(--h-sans);font-size:13px;font-weight:500;color:var(--h-muted);margin-right:4px}
+.htel-hours{display:block;margin-top:2px;font-family:var(--h-sans);font-size:13px;font-weight:500;color:var(--h-muted)}
+.htel:hover{background:#efe2cf;color:#2a180d}
+.htel:active{background:#e2ccad;color:#2a180d}
+.htop a:focus-visible,.hbar a:focus-visible,.hbar button:focus-visible,.hskip:focus-visible{outline:3px solid #6c4a2c;outline-offset:2px}
+.htel:focus-visible{background:#efe2cf}
+@media (min-width:900px){[id]{scroll-margin-top:100px}}
+
+/* 본문의 전화·상담 버튼도 같은 즉시 반응을 준다 */
+.call:hover{filter:brightness(.92)}
+.call:active{filter:brightness(.82)}
+.call:focus-visible{outline:3px solid #6c4a2c;outline-offset:3px}
+
+/* ---------- 휴대전화 아래 막대 ---------- */
+.hbar{display:none}
+@media (max-width:899px){
+  body{padding-bottom:84px}
+  .htop{position:static}
+  .htop-in{display:grid;grid-template-columns:1fr auto;gap:8px 10px;padding:10px 18px 0}
+  .htop-home{font-size:17px;gap:8px}
+  .htop-home img{width:36px;height:36px}
+  .htel{grid-column:2;grid-row:1;align-self:center;margin:0 -8px 0 0;padding:2px 8px;font-size:16px}
+  .htel-num small{display:none}
+  .htel-hours{margin-top:1px;font-size:12.5px}
+  .hgnb{grid-column:1/-1;justify-content:space-between;gap:0;margin:0;border-top:1px solid var(--h-rule);font-size:15px}
+  .hgnb a{padding:9px 0}
+  .hbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:10;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+    background:#fbf6eef5;border-top:1px solid #d8bf9f;font-family:var(--h-sans);line-height:1.2}
+  .hbar button{flex:1;padding:16px;border:0;border-radius:12px;background:#4a3324;color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+  .hbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 15px;border-radius:12px;background:#f1d9b4;color:#3b2416;
+    text-decoration:none;font-size:17px;font-weight:700;white-space:nowrap}
+  .hbar .hbar-tel{padding:0 12px}
+  .hbar .hbar-tel small{margin-top:2px;font-size:12px;font-weight:600;color:#5e4634}
+  .hbar .hbar-way{background:#fffdf9;border:1px solid #d5bd9c}
+  .hbar button:hover{background:#3b2416}
+  .hbar button:active{background:#2a180d}
+  .hbar a:hover,.hbar a:active{background:#e8c895}
+  .hbar .hbar-way:hover,.hbar .hbar-way:active{background:#f1e4d0}
+}
+@media (max-width:359px){
+  .htop-in{padding-left:12px;padding-right:12px}
+  .htop-home{font-size:15px;gap:6px}
+  .htop-home img{width:30px;height:30px}
+  .htel{font-size:14px}
+  .htel-hours{font-size:11.5px}
+}

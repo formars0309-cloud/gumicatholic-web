@@ -107,4 +107,22 @@
     }
     submit.disabled = false;
   });
+
+  // 자동 열기: 이 스크립트 태그에 data-auto(미리 고를 상담)가 붙은 페이지에서만 동작한다.
+  // 블로그 메뉴 "원클릭 상담"(?src=blog-menu)이나 #consult 주소로 들어오면 창을 바로 연다.
+  // 열면서 주소의 표시를 지워 새로고침·뒤로가기로 다시 열리지 않게 한다. 유입 경로는 위 SRC가 이미 기억했다.
+  const auto = document.querySelector('script[src*="consult.js"]').dataset.auto;
+  if (auto && SERVICES.some(([v]) => v === auto)) {
+    const autoOpen = () => {
+      const u = new URL(location.href);
+      const fromMenu = u.searchParams.get('src') === 'blog-menu', byHash = u.hash === '#consult';
+      if (!(fromMenu || byHash) || dlg.open) return;
+      if (fromMenu) u.searchParams.delete('src');
+      if (byHash) u.hash = '';
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+      open(auto);
+    };
+    autoOpen();
+    window.addEventListener('hashchange', autoOpen);
+  }
 })();

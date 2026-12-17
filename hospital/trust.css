@@ -1,0 +1,52 @@
+/* B안 "믿음 먼저" (2026-12-18, A안 가지 위에 얹음. 공개 전).
+   순서: 첫 화면 → 실사진 띠 → 의료진 → 한눈에 보는 안내 → 상담 4단계 → 문답(접힘) → 비용·협력 → 오시는 길.
+   움직임·전환·등장 효과 없음. 반응은 색·테두리가 즉시 바뀌는 것만. */
+
+/* 머리글·전화·하단 막대는 A안(home.css "전화가 늘 보이게")이 맡는다. 여기서는 건드리지 않는다. */
+
+/* 첫 화면: 인증을 크게, 사진은 아치 없이 */
+.home .start .seal{display:inline-flex;margin-top:16px;padding:10px 16px 10px 12px;gap:10px;border:1px solid #c9ad88;border-radius:12px;background:#fffdf9;font-size:17px;color:var(--ink)}
+.home .start .seal svg{width:26px;height:26px}
+.home .start .seal b{font-family:var(--serif);font-weight:700}
+.home .start .seal small{font-size:15px;color:var(--ink-2)}
+.home .start-photo img{border:0;border-radius:16px;box-shadow:none;min-height:400px}
+.home .start-photo figcaption{border-top:0;text-align:left}
+
+/* 실사진 띠 */
+.home .tour{padding-top:48px}
+.home .tour-grid.strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.home .tour-grid.strip img{aspect-ratio:4/3}
+.home .tour-grid.strip figure:nth-child(n+4) img{aspect-ratio:16/9}
+.home .tour-grid.strip figcaption{font-size:15px}
+
+/* 의료진 */
+.home .doctors .staff.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.home .doctors .more-link{margin-top:20px}
+
+/* 문답은 통째로 접는다. 상황 카드·#주소로 들어오면 기존 스크립트가 펼친다 */
+.home .faq-all{border-top:2px solid var(--ink)}
+.home .faq-all>summary{padding:20px 48px 20px 20px;background:#fffdf9;border:1px solid var(--rule);border-top:0;font-family:var(--serif);font-size:19px;font-weight:600;color:var(--ink)}
+.home .faq-all>summary::after{right:20px}
+.home .faq-all>summary:hover{background:#fff;border-color:#c9ad88}
+.home .faq-all[open]>summary{background:none;border-color:transparent}
+.home .faq-all>.qa{border-top:0}
+
+@media (max-width:899px){
+  .home .start .seal{display:flex;margin-top:10px;padding:9px 12px 9px 10px;font-size:15.5px}
+  .home .start .seal span{display:block}
+  .home .start .seal small{display:block;font-size:14px}
+  .home .start-photo img{height:180px;min-height:0;border-radius:14px}
+  .home .tour{padding-top:36px}
+  .home .tour-grid.strip{grid-template-columns:1fr 1fr;gap:12px 10px}
+  .home .tour-grid.strip figure:first-child{grid-column:auto}
+  .home .tour-grid.strip figure:first-child img,.home .tour-grid.strip figure:last-child img{aspect-ratio:4/3}
+  .home .tour-grid.strip figure:nth-child(2){grid-column:auto}
+  .home .doctors .staff.three{grid-template-columns:minmax(0,1fr);gap:16px}
+  .home .doctors .staff figure{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:start}
+  .home .doctors .staff img{border-radius:12px}
+  .home .doctors .staff figcaption{margin:0}
+  .home .doctors .staff b{margin-top:0}
+  .home .doctors .staff small{margin-top:3px;line-height:1.5}
+  .home .faq-all>summary{padding:16px 44px 16px 14px;font-size:17px}
+  .home .faq-all>summary::after{right:14px;top:12px}
+}
