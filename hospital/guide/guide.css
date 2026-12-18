@@ -37,5 +37,5 @@ body.reading{--paper:#fffdf8;--ink:#25314b;--soft:#515e72;--accent:#3e5279;--lin
 }
 @media(min-width:900px){
   .reading main{font-size:19px}
-  .reading .call{color:var(--ink);background:#f5f3ef url(../pearl.svg) center/100% 100% no-repeat;border:1px solid #b2abb6}
+  .reading .call{color:var(--ink);background:#f5f3ef url(../pearl.svg?v=20261219) center/100% 100% no-repeat;border:1px solid #b2abb6}
 }
