@@ -1,223 +1,183 @@
-/* 구미가톨릭 대문 — 승인 시안(portal-three-arches-bright, 1536×1024)을 HTML로 옮긴 것.
-   PC(900px 이상)는 창의 가로·세로를 채우고, 글자 크기는 두 변에 맞춰 조정한다. */
-:root{--cream:#fff6e6;--serif:'Noto Serif KR','AppleMyungjo','Batang',serif;
-  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif}
+/* 병원 홈과 같은 글꼴과 진주빛 버튼을 사용한다. */
+@font-face{font-family:Gumi;src:url(../hospital/fonts/gumi.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Book;src:url(../hospital/fonts/serif.ttf);font-weight:700;font-display:swap}
+:root{
+  --ink:#25314b;--accent:#3e5279;--soft:#515e72;--line:#d3d8e1;--paper:#fff;
+  --sans:Gumi,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --pad:clamp(18px,5.6vw,32px);
+  -webkit-text-size-adjust:100%;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#fbf8f1;color:var(--cream);font-family:var(--serif);-webkit-font-smoothing:antialiased;word-break:keep-all}
+body{
+  margin:0;color:var(--ink);background:var(--paper);word-break:keep-all;
+  font:460 16px/1.5 var(--sans);letter-spacing:-.035em;
+}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid #fff0ce;outline-offset:4px}
-.stage{min-height:calc(var(--svh,1svh)*100);display:flex;align-items:center;justify-content:center}
-.portal{--portal-unit:min(1vw,calc(var(--svh,1svh)*1.5));--portal-art-height:calc(var(--svh,1svh)*100);
-  position:relative;width:100%;height:calc(var(--svh,1svh)*100);flex-shrink:0;container-type:inline-size;
-  background:linear-gradient(0deg,#f6e6cdf0,transparent 24%),url(portal-bg.jpg) center/100% 100% no-repeat}
-.top,.intro,.arch{position:absolute}
-.top{inset:0 0 auto 0}
-.brand{position:absolute;left:7.3%;top:calc(1.35 * var(--portal-unit));display:flex;align-items:center;gap:calc(.9 * var(--portal-unit))}
-.marks{display:flex;gap:calc(.45 * var(--portal-unit))}
-.marks i{display:grid;place-items:center;width:calc(3.5 * var(--portal-unit));height:calc(3.5 * var(--portal-unit));border-radius:50%;background:#fff8ec;box-shadow:0 calc(.15 * var(--portal-unit)) calc(.5 * var(--portal-unit)) #4a321c40}
-.marks img{width:84%;height:84%;object-fit:contain}
-.marks i:first-child img{width:100%;height:100%}
-.brand span{font-size:calc(2.45 * var(--portal-unit));font-weight:400;letter-spacing:.01em;text-shadow:0 0 calc(1.2 * var(--portal-unit)) #5a3d2066}
-.menu{position:absolute;right:8.4%;top:calc(2.35 * var(--portal-unit));display:flex;gap:calc(2.45 * var(--portal-unit));font-family:var(--sans);font-size:calc(1.02 * var(--portal-unit));font-weight:500;text-shadow:0 1px 6px #4a321c66}
-.menu a:hover{color:#fff}
-.intro{left:0;right:0;top:11.4%;text-align:center;text-shadow:0 0 calc(2 * var(--portal-unit)) #4a321c55}
-.intro h1{margin:0;font-size:calc(3.05 * var(--portal-unit));font-weight:400;line-height:1.45;letter-spacing:.01em}
-.intro p{margin:calc(1.6 * var(--portal-unit)) 0 0;font-size:calc(1.34 * var(--portal-unit));font-weight:400;letter-spacing:-.012em}
-br.m{display:none}
-.menu-toggle,.m-consult,.m-tel{display:none}
-.privacy{position:absolute;right:8.4%;bottom:calc(1.2 * var(--portal-unit));font-family:var(--sans);font-size:calc(.85 * var(--portal-unit));color:#5a4330;opacity:.85}
-.privacy:hover{text-decoration:underline}
-.portal-facts{position:absolute;left:8%;right:8%;bottom:calc(5.5 * var(--portal-unit));margin:0;text-align:center;font:calc(1.1 * var(--portal-unit))/1.65 var(--sans);color:#493729;text-shadow:0 1px 3px #fff8e6cc}
-/* 아치 안쪽(사진이 보이는 부분)을 원본 1536×1024에서 픽셀로 잰 값: 위 323, 아래 826, 폭은 아치마다 다름 */
-.arch{top:31.54%;height:49.12%;transition:box-shadow .25s,background .25s}
-.hospital{left:17.45%;width:16.93%;border-radius:50% 50% 0 0/25.8% 25.8% 0 0}
-.nursing{left:40.82%;width:18.1%;border-radius:50% 50% 0 0/27.6% 27.6% 0 0}
-.home{left:65.49%;width:16.99%;border-radius:50% 50% 0 0/25.9% 25.9% 0 0}
-.arch:hover,.arch:focus-visible{outline:2px solid #fff0ceaa;outline-offset:2px;box-shadow:0 0 28px #ffe6a966;background:#fff4cf0c}
-.label{position:absolute;left:0;right:0;top:64.4%;display:flex;flex-direction:column;align-items:center;text-shadow:0 1px 10px #2a1a0c99}
-.label b{font-size:calc(2.05 * var(--portal-unit));font-weight:500;line-height:1.2}
-.label small{margin-top:calc(.75 * var(--portal-unit));font-size:calc(1.1 * var(--portal-unit));font-weight:400}
-.label em{margin-top:calc(1.45 * var(--portal-unit));font-family:var(--sans);font-style:normal;font-size:calc(.94 * var(--portal-unit));font-weight:500}
+img{display:block;object-fit:cover}
+svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+:focus-visible{outline:3px solid #b96011;outline-offset:3px}
+.wrap{width:min(86%,1240px);margin-inline:auto}
+.top,.brand,.marks,.way,.menu,.call,footer{display:flex;align-items:center}
+.top{position:relative;min-height:92px;gap:clamp(24px,3.6vw,58px);font-size:clamp(15px,1.24vw,18px);font-weight:640}
+.brand{margin-right:auto;gap:10px;font:700 clamp(18px,1.7vw,25px) Book,serif;letter-spacing:-.06em}
+.marks{gap:5px}
+.marks img{width:clamp(34px,3vw,46px);height:auto;aspect-ratio:1;object-fit:contain}
+.menu{gap:inherit}
+.way{order:1;gap:5px;min-height:44px}
+.way svg{width:1.12em;height:1.12em}
+.menu-toggle,.menu-consult{display:none}
+.top a:hover,footer a:hover{text-decoration:underline;text-underline-offset:.23em}
 
-
-@media (prefers-reduced-motion:reduce){.arch{transition:none}}
-.menu .menu-consult{padding:calc(.3 * var(--portal-unit)) calc(.9 * var(--portal-unit));margin-top:calc(-.3 * var(--portal-unit));border:1px solid #fff3dccc;border-radius:999px;background:#fff4d81f}
-
-
-
-
-/* 병원 아치 안 인증 표시 */
-.seal{position:absolute;bottom:calc(100% + calc(.9 * var(--portal-unit)));left:50%;transform:translateX(-50%);white-space:nowrap;display:inline-flex;align-items:center;gap:calc(.35 * var(--portal-unit));padding:calc(.28 * var(--portal-unit)) calc(.8 * var(--portal-unit)) calc(.28 * var(--portal-unit)) calc(.45 * var(--portal-unit));border-radius:999px;background:#2a1a0c55;border:1px solid #fff3dc66;font-family:var(--sans);font-size:calc(.82 * var(--portal-unit));font-weight:500;letter-spacing:.01em;backdrop-filter:blur(3px)}
-.seal svg{width:calc(1.2 * var(--portal-unit));height:calc(1.2 * var(--portal-unit));fill:#f3d9a4}
-.seal svg path+path{stroke:#4a321c}
-
-/* PC는 한 화면 안에 모든 링크·고지를 배치한다. 넓은 창에서는 배경을 비율대로 확대하고
-   아치의 클릭 영역도 배경의 세로 자르기 위치에 맞춘다. 글자는 화면 높이만큼만 커진다. */
-@media (min-width:900px){
-  html{overscroll-behavior:none}
-  .top,.intro{z-index:1}
-  .arches{position:absolute;inset:0;overflow:clip}
-  .intro{text-shadow:0 2px 12px #3a281499,0 1px 3px #3a281466}
-  .arch{top:calc(50% - .1846 * var(--portal-art-height));height:calc(.4912 * var(--portal-art-height))}
-  .label{top:auto;bottom:max(0px,calc(.3066 * var(--portal-art-height) - var(--svh,1svh)*50 + max(112px,14 * var(--portal-unit))))}
-  .menu{font-size:max(12px,calc(1.02 * var(--portal-unit)))}
-  .intro h1{font-size:max(24px,calc(3.05 * var(--portal-unit)))}
-  .label b{font-size:max(20px,calc(2.05 * var(--portal-unit)))}
-  .label small{font-size:max(12px,calc(1.1 * var(--portal-unit)))}
-  .label em{font-size:max(11px,calc(.94 * var(--portal-unit)))}
-  .seal{font-size:max(10px,calc(.82 * var(--portal-unit)))}
-  .portal-facts{bottom:max(56px,calc(5.5 * var(--portal-unit)));font-size:max(12px,calc(1.1 * var(--portal-unit)))}
-  .privacy{bottom:max(10px,calc(1.2 * var(--portal-unit)));font-size:max(11px,calc(.85 * var(--portal-unit)))}
+/* 사진은 원본을 그대로 쓰고 화면에서 밝기와 색감만 맞춘다. */
+.portal{
+  position:relative;isolation:isolate;color:white;text-align:center;
+  padding:clamp(18px,2.6svh,42px) 0 clamp(24px,3.2svh,54px);
+  background:
+    radial-gradient(ellipse 55% 105% at 48% 110%,#889cb548,transparent),
+    linear-gradient(118deg,#192944 4%,#293f60 51%,#192944 98%);
 }
-@media (min-width:900px) and (min-aspect-ratio:3/2){
-  .portal{--portal-art-height:66.6666667vw;background-size:100% 100%,cover}
+.portal::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:url(../hospital/exterior.jpg?v=20261219) center 40%/cover no-repeat;opacity:.13;
 }
-@media (min-width:900px) and (min-aspect-ratio:2/1){
-  .intro{top:8%}
-  .intro h1 br{display:none}
-  .intro .lead::after{content:" "}
+h1{margin:0;font-size:clamp(32px,3.02vw,44px);line-height:1.35;font-weight:610;letter-spacing:-.053em}
+h1 span{display:block;font-size:.46em;font-weight:460;letter-spacing:.01em;color:#dce6f5;margin-bottom:7px}
+.trust{
+  width:fit-content;max-width:96%;margin:12px auto clamp(26px,3.7svh,46px);padding:5px 18px;
+  background:#13274480;border:1px solid #dce6f54d;border-radius:40px;
+  font-size:clamp(15px,1.18vw,18px);font-weight:530;letter-spacing:-.02em;
 }
+.trust span{color:#e2eaf6;white-space:nowrap}
+.arches{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(36px,5vw,82px);max-width:1080px}
+.arch{display:grid;position:relative;isolation:isolate}
+.frame{
+  border-radius:50% 50% 3px 3px / min(50%,165px) min(50%,165px) 3px 3px;
+  position:relative;overflow:hidden;box-shadow:0 14px 28px #0a142c4d,0 0 0 1px #ffffff7a;
+}
+.frame img{width:100%;height:100%;position:absolute;inset:0}
+.hospital img{object-position:54% 50%;filter:brightness(.92) saturate(.84) sepia(.06)}
+.nursing img{object-position:35% 50%;filter:contrast(.91) brightness(1.12) saturate(.89)}
+.home img{object-position:53% 50%;filter:contrast(.9) brightness(1.15) saturate(.77)}
+.label{font-weight:540}
+.label b{display:block;font-weight:730;line-height:1.3;letter-spacing:-.045em}
+.arch:focus-visible{outline-color:white}
+@media(min-width:900px){
+  .arch{border-radius:50% 50% 3px 3px / min(50%,165px) min(50%,165px) 3px 3px}
+  .arch::before{
+    content:"";position:absolute;inset:-7px -7px 0;pointer-events:none;
+    border:1px solid #d9e3f370;border-bottom:0;border-radius:inherit;
+    mask-image:linear-gradient(#000,transparent 90%);
+  }
+  .frame,.label{grid-area:1/1}
+  .frame{min-height:clamp(310px,min(31vw,calc(60svh - 160px)),466px);z-index:-1}
+  .frame::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(transparent 47%,rgba(13,31,56,.68) 68%,rgba(16,35,63,.9) 100%);
+  }
+  .label{align-self:end;padding:0 6px clamp(18px,2.7svh,30px);font-size:clamp(18px,1.4vw,21px)}
+  .label b{font-size:clamp(29px,2.5vw,36px);margin-bottom:4px}
+}
+@media(min-width:900px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .arch{transition:transform .22s ease-out}
+  .arch:is(:hover,:focus-visible){transform:translateY(-6px)}
+}
+.dock{
+  display:grid;grid-template-columns:1fr 1.16fr 1fr;gap:12px clamp(16px,2.4vw,40px);
+  width:min(94%,1080px);margin:auto;padding:clamp(15px,2.1svh,32px) 0;text-align:center;
+}
+.online{display:contents}
+.dock p{margin:0;font-size:clamp(13px,1.1vw,15px);color:var(--soft)}
+.tel{
+  display:grid;grid-template-columns:auto auto;align-content:center;align-items:center;justify-content:center;
+  column-gap:12px;font-size:16px;font-weight:630;
+}
+.tel small,.call small{display:flex;align-items:center;justify-content:center;gap:4px;font-weight:570}
+.tel small{grid-area:1/2;font-size:14px}
+.tel svg,.call small svg{width:1.12em;height:1.12em;stroke-width:2}
+.tel b{grid-column:1/-1;font-size:23px;letter-spacing:-.015em;line-height:1.22}
+.call,.tel,.consult .c-submit{
+  background:#f5f3ef url(../hospital/pearl.svg) center/100% 100% no-repeat;
+  border:1px solid #b2abb6;color:#182e50;border-radius:50px;
+  box-shadow:inset 0 0 0 1.5px #ffffffef,inset 0 -3px 5px #8b7c982b,0 1px #cfc8c8,0 2px #b1aab6,0 6px 12px -3px #40365347;
+}
+.call{justify-content:center;gap:9px;min-height:68px;font-size:clamp(17px,1.42vw,20px);font-weight:660}
+.call small{padding:4px 10px;background:#253b5e;border-radius:30px;color:white;font-size:14px;letter-spacing:-.02em}
+.dock a:active,.consult .c-submit:active{box-shadow:inset 0 3px 7px #243d5954}
+@media(min-width:900px){
+  .phone-tip{grid-area:2/1}
+  #reply{grid-area:2/2}
+  .hours{grid-area:2/3}
+}
+footer{border-top:1px solid var(--line);justify-content:space-between;padding:11px 0;color:var(--soft);font-size:15px}
 
-/* ---------- 모바일(900px 미만): 승인 시안 design/portal-mobile-v2/01-cathedral-light ----------
-   배경은 시안에서 글자·버튼과 아치 안 빛줄기를 지운 그림(portal-mobile-bg-v3.jpg). 글자는 PC 대문과 같다. */
-@media (max-width:899px){
-  html{background:#7b6b58}
-  body{background:#7b6b58 url(portal-mobile-bg-v3.jpg) center top/cover no-repeat;min-height:calc(var(--svh,1svh)*100)}
-  .stage{display:block;min-height:calc(var(--svh,1svh)*100)}
-  .portal{width:100%;height:auto;min-height:calc(var(--svh,1svh)*100);aspect-ratio:auto;background:none;container-type:normal;
-    display:flex;flex-direction:column;padding:0 16px max(22px,env(safe-area-inset-bottom))}
-  .top,.intro,.arch,.brand,.label,.seal{position:static}
-  .top{display:flex;align-items:center;justify-content:space-between;height:64px;position:relative;z-index:5}
-  .brand{gap:8px}
-  .marks{gap:4px}.marks i{width:28px;height:28px}
-  .brand span{font-size:21px;letter-spacing:.06em;text-shadow:0 1px 3px #3a281488,0 1px 12px #3a281466}
-  .menu-toggle{display:grid;align-content:center;gap:5px;width:44px;height:44px;margin-right:-8px;padding:0 10px;border:0;background:none;cursor:pointer}
-  .menu-toggle span{display:block;height:1.5px;background:var(--cream);border-radius:2px;box-shadow:0 0 6px #3a281466;transition:transform .25s,opacity .2s}
-  .menu-open .menu-toggle span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
-  .menu-open .menu-toggle span:nth-child(2){opacity:0}
-  .menu-open .menu-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
-  .menu{display:none;position:absolute;top:58px;right:0;left:auto;min-width:200px;flex-direction:column;gap:0;padding:8px;
-    border:1px solid #fff3dc66;border-radius:14px;background:#3a2a1ad9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    box-shadow:0 12px 30px #2a1a0c55;font-size:16px;text-shadow:none}
-  .menu-open .menu{display:flex}
-  .menu a{padding:13px 14px;border-radius:9px}
-  .menu a:active{background:#fff4d81f}
-  .menu .menu-consult{margin:6px 0 0;padding:13px 14px;border:0;border-radius:9px;background:#fff4d81a;text-align:left}
-
-  .intro{margin-top:clamp(56px,calc(var(--svh,1svh)*13),120px);text-align:center;text-shadow:0 1px 3px #3a2814b3,0 2px 18px #3a2814aa}
-  /* 두 줄: '나의 부모님을 모시는 곳,' / '하나의 마음, 세 가지 돌봄' — 같은 크기로 폭에 맞춘다 */
-  .intro h1{font-size:clamp(22px,7.1vw,32px);font-weight:500;line-height:1.5;letter-spacing:-.02em;white-space:nowrap}
-
-  .arches{display:grid;gap:10px;margin-top:auto;padding-top:32px}
-  .arch{display:block;width:100%;height:auto;left:auto;top:auto;border-radius:14px;padding:14px 14px 13px 18px;color:#35251a;
-    background:linear-gradient(180deg,#fffaf2e6,#f6ecdcd9);border:1px solid #fff8eb;
-    box-shadow:0 10px 26px #2a1a0c38,inset 0 1px 0 #fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-  .arch:hover,.arch:focus-visible{outline:2px solid #fff0ce;outline-offset:2px;background:#fffaf2}
-  .arch:active{transform:scale(.99)}
-  .label{display:grid;grid-template-columns:1fr auto;grid-template-areas:"b seal" "s em";align-items:center;column-gap:6px;row-gap:5px;text-shadow:none}
-  .label b{grid-area:b;font-size:21px;font-weight:600;line-height:1.25;color:#2f2016}
-  .label small{grid-area:s;margin:0;font-family:var(--sans);font-size:14.5px;color:#5c4636;white-space:nowrap}
-  .seal{grid-area:seal;justify-self:end;transform:none;margin:0;padding:3px 9px 3px 5px;gap:4px;border-radius:999px;
-    background:#fffdf8;border:1px solid #d7bd8f;color:#5a3f22;font-size:12px;font-weight:600;backdrop-filter:none;letter-spacing:-.01em}
-  .seal svg{width:15px;height:15px;fill:#c49a52}
-  .seal svg path+path{stroke:#fffaf3}
-  .label em{grid-area:em;justify-self:end;display:grid;align-content:center;min-height:22px;margin:0;font-size:12.5px;font-weight:500;color:#8a6a45;white-space:nowrap}
-
-  .m-consult{display:flex;align-items:center;justify-content:center;height:56px;margin-top:12px;border-radius:14px;
-    background:linear-gradient(180deg,#d2ac66,#b88f4c);color:#2f2016;font-family:var(--sans);font-size:18px;font-weight:700;letter-spacing:.02em;
-    box-shadow:0 10px 24px #2a1a0c4d,inset 0 1px 0 #f3dca4}
-  .m-consult:active{transform:scale(.99)}
-  .m-tel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 0}
-  .m-tel a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;border-radius:12px;
-    background:#fffaf2e6;border:1px solid #fff8eb;color:#5c4636;font-family:var(--sans);font-size:12.5px;line-height:1.3}
-  .m-tel b{font-size:15.5px;font-weight:700;color:#2f2016;letter-spacing:.01em}
-  .m-tel a:active{transform:scale(.99)}
-  .privacy{position:static;align-self:center;margin-top:10px;padding:4px 8px;font-size:12px;color:#fff6e6;opacity:.9;text-shadow:0 1px 3px #3a2814aa}
-  .portal-facts{position:static;margin:18px 4px 8px;font:14px/1.65 var(--sans);color:#fff6e6;text-align:center;text-shadow:0 1px 4px #2a1a0caa}
-  .portal-facts br{display:none}
+@media(max-width:899.98px){
+  :root{--paper:#fffdf8;scroll-padding-bottom:calc(174px + env(safe-area-inset-bottom))}
+  body{padding-bottom:calc(152px + env(safe-area-inset-bottom))}
+  .wrap{width:calc(100% - 2 * var(--pad))}
+  .top{min-height:66px;gap:10px;font-size:14px;z-index:2}
+  .brand{font-size:clamp(16px,4.8vw,20px);gap:7px}
+  .marks{gap:3px}
+  .marks img{width:clamp(23px,7.3vw,33px)}
+  .way{order:0;gap:4px}
+  .menu-toggle{display:grid;place-content:center;gap:5px;border:0;background:none;color:inherit;width:44px;height:44px;margin-right:-10px;cursor:pointer}
+  .menu-toggle span{width:22px;height:2px;background:currentColor}
+  .menu{display:none;position:absolute;right:0;top:100%;width:min(315px,100%);max-height:calc(100svh - 154px);overflow:auto;
+    font-size:17px;padding:6px 22px 12px;background:white;box-shadow:0 12px 38px #25314b30;border:1px solid var(--line);border-radius:14px}
+  .menu-open .menu{display:block}
+  .menu a{display:block;padding:12px 0}
+  .menu a+a{border-top:1px solid var(--line)}
+  .portal{padding:clamp(14px,2.4svh,30px) 0}
+  .portal::before{background-position:center 90%;opacity:.11}
+  h1{font-size:clamp(24px,7.1vw,34px)}
+  h1 span{font-size:clamp(15px,4vw,18px)}
+  .trust{margin:9px auto clamp(6px,1.3svh,16px);padding:5px 9px;font-size:clamp(12px,3.29vw,16px);letter-spacing:-.04em}
+  .arches{grid-template-columns:1fr;gap:0;max-width:520px}
+  .arch{grid-template-columns:34% 1fr;align-items:center;gap:6%;padding:clamp(8px,1.7svh,20px) 0;text-align:left}
+  .arch+.arch{border-top:1px solid #ffffff36}
+  .frame{height:clamp(66px,calc(27svh - 115px),164px)}
+  .label{font-size:clamp(16px,4.5vw,20px)}
+  .label b{font-size:clamp(23px,6.6vw,29px);margin-bottom:5px}
+  .dock{
+    position:fixed;inset:auto 0 0;z-index:1;width:100%;grid-template-columns:1fr 1fr;gap:7px 8px;
+    padding:8px max(8px,calc(50% - 260px)) calc(5px + env(safe-area-inset-bottom));
+    background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -5px 16px #25314b09;
+  }
+  .tel{grid-row:1;min-height:54px;column-gap:5px;font-size:clamp(12px,3.47vw,16px);letter-spacing:-.055em}
+  .tel small{font-size:clamp(11px,3vw,14px);gap:2px}
+  .tel b{font-size:clamp(16px,4.5vw,21px)}
+  .call,#reply{grid-column:1/-1}
+  .call{grid-row:2;min-height:46px;font-size:17px}
+  .call small{font-size:13px;padding:3px 9px}
+  .dock p{font-size:13px}
+  .phone-tip,.hours{display:none}
+  footer{border:0;padding:10px 0;font-size:clamp(12px,3.4vw,15px)}
 }
-@media (max-width:374px){
-  .seal{font-size:11px;padding:2px 7px 2px 4px}.seal svg{width:13px;height:13px}
-  .label b{font-size:19px}.label small{font-size:13.5px}.label em{font-size:11.5px}
+@media(max-width:899.98px) and (orientation:portrait){
+  .portal::before{background-size:auto 116%}
 }
-@media (max-width:359px){
-  .label{grid-template-areas:"b b" "seal seal" "s em"}
-  .seal{justify-self:start}
-  .label small{white-space:normal}
+@media(max-width:359px){
+  .way svg{display:none}
+  .trust{padding-inline:4px;font-size:3.48vw}
+  .tel{column-gap:3px}
+  .top{gap:6px}
+  .arch{grid-template-columns:31% 1fr;gap:5%}
 }
-/* 2026-09-22 사용자 지시: 모바일 첫 화면은 그림과 제목만. 기관 카드·상담·전화 버튼은 스크롤해서 아래에서 본다.
-   배경 그림은 첫 화면 높이에만 깔고, 그 아래는 그림 하단 색으로 이어 간다. 안내 문구는 움직임 없음. */
-@media (max-width:899px){
-  body{background:#7b6b58}
-  .portal{isolation:isolate}
-  .portal::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--svh,1svh)*100);z-index:-1;
-    background:linear-gradient(180deg,#7b6b5800 82%,#7b6b58 100%),url(portal-mobile-bg-v3.jpg) center top/cover no-repeat}
-  .intro{position:relative;min-height:calc(var(--svh,1svh)*100 - 64px);margin-top:0;padding-top:clamp(56px,calc(var(--svh,1svh)*13),120px)}
-  .intro::after{content:"아래로 내려 병원을 둘러보세요";position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));
-    font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.02em;white-space:pre;color:#fff6e6;
-    text-shadow:0 1px 3px #3a2814cc,0 1px 12px #3a2814aa}
-  .arches{margin-top:24px;padding-top:0}
-}
-/* 2026-09-22 사용자 지시: 모바일 첫 화면 아래에 상담 버튼 하나만. PC에는 표시하지 않음 */
-.fold-consult{display:none}
-@media (max-width:899px){
-  .fold-consult{display:flex;align-items:center;justify-content:center;position:absolute;left:50%;transform:translateX(-50%);
-    bottom:calc(max(18px,env(safe-area-inset-bottom)) + 34px);width:min(100%,300px);height:52px;border-radius:999px;
-    background:linear-gradient(180deg,#d2ac66,#b88f4c);color:#2f2016;font-family:var(--sans);font-size:17px;font-weight:700;letter-spacing:.02em;
-    text-shadow:none;box-shadow:0 10px 24px #2a1a0c4d,inset 0 1px 0 #f3dca4}
-  .fold-consult:active{filter:brightness(.97)}
-}
-/* 2026-09-22 사용자 선택: 모바일 첫 화면 배경을 병원 건물 사진(맑은 낮, 전선·현수막·옥상 간판판 정리)으로.
-   하늘을 줄이려고 건물을 키워 아래에 붙인다(그림 높이 119svh, --svh는 index.html에서 처음 높이로 고정 → 지붕이 제목 바로 아래). 글자는 남색. */
-@media (max-width:899px){
-  html,body{background:#706e68}
-  .portal::before{background:linear-gradient(180deg,#706e6800 86%,#706e68 100%),url(portal-mobile-building-v1.jpg) center bottom/auto calc(var(--svh,1svh)*119) no-repeat,#b9d5ea}
-  .intro,.brand span{color:#22304a;text-shadow:0 0 16px #ffffffcc,0 0 2px #ffffff}
-  .menu-toggle span{background:#22304a;box-shadow:none}
+@media(max-width:899.98px) and (max-height:650px){
+  .top{min-height:54px}
+  .portal{padding-block:9px;min-height:calc(100svh - 201px)}
+  .trust{margin-block:5px}
+  .arch{padding-block:6px}
+  .frame{height:clamp(65px,calc(30svh - 103px),92px)}
+  .label b{margin-bottom:1px}
 }
 
-/* PC 대문의 실제 건물과 AI 아치 연출을 구분한다. */
-.portal-image-note{position:absolute;left:8%;right:8%;bottom:calc(3.1 * var(--portal-unit));margin:0;text-align:center;font:12px/1.6 var(--sans);color:#4e3927}
-@media(min-width:900px){.portal-image-note{bottom:max(30px,calc(3.1 * var(--portal-unit)))}}
-@media(max-width:899px){.portal-image-note{display:none}}
-
-/* 앱 내 브라우저의 글자 자동 확대와 긴 카드 문구로 인한 가로 넘침 방지 */
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-@media(max-width:899px){
-  .stage,.portal,.top,.intro,.arches,.arch,.label{min-width:0;max-width:100%}
-  .portal{width:100%;overflow-wrap:anywhere}
-  .intro h1{white-space:normal;overflow-wrap:anywhere}
-  .label{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"b b" "seal seal" "s em"}
-  .seal{justify-self:start}
-  .label>*{min-width:0}
-  .seal{max-width:100%;white-space:normal}
-  .seal svg{flex-shrink:0}
-  .label small,.label em{white-space:normal}
-}
-
-/* 로고 원본은 보존하고 기존 크기의 원형 안에 표시 */
-.marks i{overflow:hidden}
-.marks img{border-radius:50%}
-
-/* 전화가 늘 보이게(2026-12-18 A안): PC 대문에도 기관 전화를 메뉴 아래 오른쪽에 둔다.
-   휴대전화는 기존 두 칸 그대로 두고 요양병원 칸에 상담 시간만 더한다. 반응은 색만 바뀐다. */
-.m-tel-hours{display:block;margin-top:2px;font-size:11.5px;color:#7a6552}
-@media (min-width:900px){
-  .m-tel{display:grid;justify-items:end;gap:2px;position:absolute;z-index:2;right:8.4%;top:max(62px,calc(5.1 * var(--portal-unit)));margin:0;
-    padding:6px 4px;border-radius:14px;background:#fffaf2e8;box-shadow:0 0 0 1px #e8d6bb}
-  .m-tel a{display:flex;align-items:baseline;gap:7px;padding:3px 8px;border-radius:9px;font-family:var(--sans);font-size:13px;font-weight:500;color:#5c4636;white-space:nowrap}
-  .m-tel b{font-family:var(--serif);font-size:17px;font-weight:700;color:#2f2016;letter-spacing:.01em}
-  .m-tel-hours{display:inline;margin:0;font-size:12.5px}
-  .m-tel a:hover{background:#f1e2cb;color:#2f2016}
-  .m-tel a:active{background:#e6d0ae}
-  .m-tel a:focus-visible{outline:2px solid #6c4a2c;outline-offset:1px}
-}
-/* 좁은 PC(1099px 이하): 제목과 겹치지 않게 기관 이름·번호·상담 시간을 한 줄씩 쌓는다 */
-@media (min-width:900px) and (max-width:1099px){
-  .m-tel a{flex-direction:column;align-items:flex-end;gap:0;line-height:1.3;font-size:12px}
-  .m-tel b{font-size:15px}
-  .m-tel-hours{font-size:12px}
-}
-@media (max-width:899px){
-  .m-tel a:active{background:#f1e2cb}
-}
+/* 공통 상담창의 색은 대문 안에서만 바꾼다. */
+dialog.consult{background:var(--paper);color:var(--ink);font-family:var(--sans)}
+dialog.consult::backdrop{background:#192944aa}
+.consult h2{font-family:var(--sans)}
+.consult :is(.c-eyebrow,.c-close,.c-consent a){color:var(--accent)}
+.consult :is(.c-lead,.c-consent details,.c-done p){color:var(--soft)}
+.consult :is(.c-radio,input[type=text],input:not([type]),input[type=tel]){border-color:var(--line);color:var(--ink)}
+.consult .c-radio:has(input:checked),.consult input:focus-visible{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);outline-color:var(--accent)}
+.consult .c-radio:has(input:checked),.consult .c-consent{background:#eff1f5}
+.consult input{accent-color:var(--accent)}

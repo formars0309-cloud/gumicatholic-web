@@ -7,9 +7,9 @@
   const first = room.querySelector('img');
   const slides = [
     [first.currentSrc, caption.textContent, first.alt],
-    ['rehab-center.jpg', '2층 재활 운동치료실', '창가에 운동기구가 놓인 재활 운동치료실'],
-    ['tour/lobby-1f.jpg', '1층 로비', '진료실과 이어지는 1층 로비'],
-    ['exterior.jpg', '병원 전경', '옥상 간판과 정문이 보이는 구미가톨릭요양병원']
+    ['rehab-center.jpg?v=20261219', '2층 재활 운동치료실', '창가에 운동기구가 놓인 재활 운동치료실'],
+    ['tour/lobby-1f.jpg?v=20261219', '1층 로비', '진료실과 이어지는 1층 로비'],
+    ['exterior.jpg?v=20261219', '병원 전경', '옥상 간판과 정문이 보이는 구미가톨릭요양병원']
   ];
   const motion = matchMedia('(min-width:900px) and (prefers-reduced-motion:no-preference)');
   const button = document.createElement('button');
