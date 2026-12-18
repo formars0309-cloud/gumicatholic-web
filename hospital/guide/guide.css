@@ -1,0 +1,41 @@
+/* 주제 안내와 같은 머리글과 하단 상담 메뉴를 쓰고 본문은 한 문장씩 띄운다. */
+body.reading{--paper:#fffdf8;--ink:#25314b;--soft:#515e72;--accent:#3e5279;--line:#d3d8e1;background:var(--paper)}
+.reading main{font-size:18px;line-height:1.75}
+.reading .crumbs{font-size:clamp(13px,3.6vw,15px);gap:3px}
+.reading h1{font:720 clamp(26px,6.9vw,36px)/1.4 Gumi,"Apple SD Gothic Neo",sans-serif;text-wrap:balance;letter-spacing:-.055em;margin:30px 0 24px}
+.reading main h2{margin-top:2em;text-wrap:balance}
+.reading main .lead{font-size:1.07em;font-weight:540}
+.reading main p+p,.reading main ul+p,.reading main dl+p{margin-top:1.75em}
+.reading main .question{background:#eff1f5;padding:16px 18px;font-weight:610;color:var(--ink)}
+.reading main dl:not(.contact-phones){border-color:var(--line)}
+.reading main .estimate dl>div{grid-template-columns:1fr auto;align-items:baseline}
+.estimate dd{font-weight:650;font-variant-numeric:tabular-nums}
+.estimate dt span{font-size:16px;color:var(--soft);font-weight:460;display:inline-block;margin-left:.3em}
+.estimate dl>div:last-child{color:var(--accent);font-size:1.17em}
+.reading main .compare>div{grid-template-columns:30% 1fr;gap:12px;padding-block:18px}
+.reading main .faq{margin-top:2.75em}
+.reading main details:not([open]):hover{background:#eff1f5}
+.reading main .sources{font-size:16px;color:var(--soft)}
+.reading main .apply a.call{color:var(--ink);text-decoration:none}
+.reading .topic-link,.reading .back a{display:inline-block;padding-block:12px}
+.reading .topic-link{margin-bottom:12px}
+.reading .back{text-align:center}
+.reading main .stories{display:block;margin-top:32px}
+.reading main .stories a{display:grid;align-items:center;grid-template-columns:31% 1fr;gap:26px;padding-block:28px;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.reading main .stories h2{font-size:clamp(21px,3vw,25px);margin:4px 0 8px}
+.stories a:hover h2{text-decoration:underline;text-underline-offset:5px}
+.stories span{font-size:16px;color:var(--accent);font-weight:650}
+.reading main .stories p{font-weight:440;margin:0;color:var(--soft)}
+.stories img{width:100%;aspect-ratio:4/3;border-radius:8px}
+@media(max-width:640px){
+  .reading main .stories a{grid-template-columns:1fr 90px;gap:8px 14px;padding-block:24px}
+  .stories a>div{display:contents}
+  .stories img{grid-area:1/2/3/3;aspect-ratio:1}
+  .reading main .stories h2{margin:0}
+  .stories p{grid-column:1/-1}
+  .reading main .compare>div{grid-template-columns:1fr;gap:2px;padding-block:14px}
+}
+@media(min-width:900px){
+  .reading main{font-size:19px}
+  .reading .call{color:var(--ink);background:#f5f3ef url(../pearl.svg) center/100% 100% no-repeat;border:1px solid #b2abb6}
+}

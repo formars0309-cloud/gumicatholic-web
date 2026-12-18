@@ -64,8 +64,8 @@
   }
   window.addEventListener('hashchange', follow);
   follow();
-  if (!home) return;
-  mobile.addEventListener('change', follow);
+  if (!home && !document.querySelector(".reading .contact")) return;
+  if (home) mobile.addEventListener('change', follow);
   // 한국천문연구원 월력요항. 임시공휴일이 지정되거나 해가 바뀌면 갱신한다.
   const holidays = {
     2026: '0101 0216 0217 0218 0301 0302 0501 0505 0524 0525 0603 0606 0717 0815 0817 0924 0925 0926 1003 1005 1009 1225'.split(' '),
@@ -87,7 +87,7 @@
     clearTimeout(timer);
     const now = new Date();
     const phone = phoneHours(now);
-    for (const link of document.querySelectorAll('.mobile .contact .call, .pc .action .call')) {
+    for (const link of document.querySelectorAll('.mobile .contact .call, .pc .action .call, .reading .contact .call')) {
       link.hidden = phone === link.classList.contains('online');
       const note = link.nextElementSibling;
       if (note?.matches('p')) note.hidden = link.hidden;

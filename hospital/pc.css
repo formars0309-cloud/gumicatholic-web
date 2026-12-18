@@ -69,11 +69,19 @@ body.home{margin:0;background:#fff}
 .b .room img.current{opacity:1}
 .b .room img[src="rehab-center.jpg"]{filter:brightness(1.09) saturate(.94)}
 .b .room img[src="tour/lobby-1f.jpg"]{filter:brightness(1.04) saturate(.87)}
-.b .room img[src="exterior.jpg"]{
-  width:auto;max-width:100%;left:auto;object-fit:contain;object-position:right center;
+.b .room img[src^="exterior.jpg"]{
+  width:auto;max-width:100%;left:auto;object-fit:contain;object-position:right top;
   filter:brightness(1.04) contrast(.96) saturate(.90);
   mask-image:linear-gradient(90deg,transparent,#000 25%)
 }
+@media(min-width:1550px) and (min-height:900px){
+  .b .stage{min-height:clamp(484px,46vh,560px)}
+}
+.pc .affiliates,.pc .affiliates span{display:flex;align-items:center}
+.pc .affiliates{justify-content:space-between;padding:15px 0;font-size:clamp(12px,1.09vw,16px)}
+.pc .affiliates strong{padding-right:2.6%;border-right:1px solid var(--line)}
+.pc .affiliates span{gap:.55em;color:var(--soft);font-weight:560}
+.pc .affiliates img{width:2.7em;height:2em;object-fit:contain}
 .b .slide-toggle{
   position:absolute;bottom:16px;right:3%;width:36px;height:36px;
   color:white;background:#111e33a6;border:1px solid #ffffff80;border-radius:50%;cursor:pointer
@@ -140,8 +148,15 @@ body.home{margin:0;background:#fff}
   .b .stage{min-height:clamp(390px,100vh - 365px,435px);padding:28px 0}
   .b .action{margin-top:24px}
   .b .team{padding:30px 0}
-  .b .topics{padding:26px 0 30px}
-  .b .section-head{margin-bottom:18px}
+  .b .topics{padding:16px 0 20px}
+  .b .section-head{margin-bottom:12px}
+  .pc .affiliates{padding-block:10px}
+  .b .topics a>img,.b .portraits{aspect-ratio:1.85}
+}
+@media(min-width:1550px) and (min-height:900px){
+  .pc .bar{height:82px}
+  .b .topics,.b .team{padding-block:21px}
+  .b .section-head{margin-bottom:16px}
 }
 
 /* 기존 문답 주소가 열렸을 때만 해당 본문을 보여 준다. */
