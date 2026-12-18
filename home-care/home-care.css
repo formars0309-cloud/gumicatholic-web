@@ -32,7 +32,11 @@ body.d{
   border:1px solid var(--rule);border-radius:10px;box-shadow:0 8px 26px #19294425
 }
 .care-menu a{padding:12px 8px;font-size:15px}
-.care-menu a:nth-child(9){grid-column:1/-1;border-top:1px solid var(--rule)}
+.care-menu a[href="guide/"]{grid-column:1/-1}
+.care-menu a[href="../"]{grid-column:1/-1;border-top:1px solid var(--rule)}
+@media(min-width:900px) and (max-width:1099px){
+  .care-head{gap:12px}
+}
 .care-intro{background:#192944;color:white;position:relative;isolation:isolate}
 .care-intro :is(figure,h1,p){margin:0}
 .care-intro figure{position:absolute;inset:0 0 0 35%;z-index:-1}

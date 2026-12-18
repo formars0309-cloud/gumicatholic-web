@@ -1,0 +1,15 @@
+/* 긴 기관명과 길찾기, 메뉴를 작은 화면에서도 한 줄로 둔다. */
+@media(max-width:899px){
+  .topic header{gap:6px}
+  .topic .brand{font-size:clamp(14px,4.1vw,20px);gap:5px;letter-spacing:-.075em}
+  .topic .brand img{width:clamp(28px,8vw,36px)}
+}
+@media(max-width:359px){
+  .topic header{padding-inline:12px;font-size:13px}
+  .topic .way{font-size:13px}
+  .topic .way svg{display:none}
+}
+.reading main .stories img{object-fit:cover}
+.reading main .stories p,.reading main .lead{text-wrap:pretty}
+.reading main .apply .call{min-height:68px}
+.reading h1 span,.reading .stories h2 span{white-space:nowrap;color:inherit;font:inherit}

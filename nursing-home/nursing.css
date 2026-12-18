@@ -25,6 +25,9 @@ h1,h2,h3,p,figure,dl,dd{margin:0}
 .brand{margin-right:auto;gap:10px;font:700 clamp(18px,1.7vw,25px) var(--serif);letter-spacing:-.06em}
 .brand img{width:clamp(38px,3.5vw,52px)}
 .top>nav{gap:inherit}
+@media(min-width:900px) and (max-width:1050px){
+  .top{gap:calc(10vw - 78px)}
+}
 .way{gap:4px;min-height:44px}
 .way svg{width:17px;height:17px}
 .bigtext{padding:7px 12px;border:1px solid var(--line-2);border-radius:8px;background:#fff;font-size:15px}
@@ -43,13 +46,20 @@ h1,h2,h3,p,figure,dl,dd{margin:0}
 .cert{display:flex;align-items:center;gap:7px;padding:4px 14px;border:1px solid #dce6f563;border-radius:30px;font-size:1rem;font-weight:530;letter-spacing:-.015em;background:#13274480}
 .cert strong{color:#ffe1a0;font-weight:720}
 h1{font-size:clamp(1.875rem,2.9vw,2.75rem);letter-spacing:-.055em;line-height:1.4;margin:17px 0 22px}
-.facts{display:flex;text-align:center;margin-bottom:26px}
+.facts{display:flex;text-align:center;margin-bottom:16px}
 .facts div{padding-inline:clamp(22px,2.15vw,36px)}
 .facts div:first-child{padding-left:0}
 .facts div+div{border-left:1px solid #bec8d773}
 .facts dt,.action p{font-size:.9375rem;color:#d4e1f3}
 .facts dd{font-size:1.0625rem;font-weight:620;line-height:1.2}
 .facts b{font:700 1.85rem/1.2 var(--serif);letter-spacing:-.05em;margin-right:3px}
+.scores{width:min(100%,23rem);margin:0 0 20px;font-size:.875rem;text-align:left;color:#d4e1f3}
+.scores div{display:grid;grid-template-columns:10em 1fr 2.5em;align-items:center;gap:8px}
+.scores div:first-child{color:#ffe1a0;font-weight:700;margin-bottom:3px}
+.scores span,.scores i{display:block;height:7px;border-radius:5px;background:#ffffff24}
+.scores i{background:currentColor}
+.scores b{text-align:right;font-size:1rem}
+.scores figcaption{font-size:.75rem;margin-top:5px}
 .action{width:min(100%,23rem);text-align:center}
 .action p{margin-top:12px}
 .action .tel:not([hidden])+.online:not([hidden]){margin-top:16px}
@@ -95,7 +105,12 @@ h1{font-size:clamp(1.875rem,2.9vw,2.75rem);letter-spacing:-.055em;line-height:1.
   .stage{min-height:0;align-items:center;text-align:center;padding:18px 0 20px}
   .cert{color:white;background:#253b5e;font-size:.875rem;padding:4px 12px;border:0}
   h1{font-size:clamp(1.125rem,5.95vw,2rem);margin:14px 0 18px}
-  .facts{width:min(100%,430px);margin-bottom:20px}
+  .facts{width:min(100%,430px);margin-bottom:14px}
+  .scores{color:var(--muted);margin-bottom:16px}
+  .scores div:first-child{color:#204a79}
+  .scores span{background:#e9edf3}
+  .scores div+div i{background:#95a4b8}
+  .scores figcaption{text-align:center}
   .facts div,.facts div:first-child{padding:0;flex:1}
   .facts div+div{border-color:var(--line)}
   .facts div:last-child{flex:1.2}

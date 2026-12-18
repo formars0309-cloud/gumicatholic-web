@@ -209,7 +209,7 @@ button.cta{border:0;cursor:pointer}
 @media (max-height:960px){.rail-bld{display:none}}
 @media (max-height:820px){.rail-cards li{padding:8px 6px}.rail-cards img{height:clamp(26px,18cqw,40px)}.rail-cards .logo-cha,.rail-cards .logo-sch{height:clamp(18px,12cqw,28px)}}
 
-/* 평가 전체 평균: 우리 점수보다 작고 옅게 */
+/* 평가 평균: 우리 점수보다 작고 옅게 */
 .avg{font-size:.78em;color:#8f7a66;white-space:nowrap}
 
 /* 대문 아치를 지나 도착했을 때: 아이보리 빛에서 부드럽게 나타난다 */
