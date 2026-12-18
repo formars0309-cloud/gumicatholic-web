@@ -66,11 +66,32 @@
     consent: '개인정보 수집·이용에 동의해 주세요.', wait: '잠시 후 다시 신청해 주세요.', too_fast: '잠시 후 다시 신청해 주세요.' };
 
   // 유입 경로: ?src= 부호, 없으면 이전 페이지 주소의 종류만 판단해 탭을 닫을 때까지 기억한다. 주소 원문은 보내지 않는다.
+  // 병원 광고를 다시 클릭하면 새 그룹을 우선한다. 검색어·소재·클릭 ID는 보관하지 않는다.
+  const hospitalPage = location.pathname.startsWith('/hospital/');
+  // 키워드 연결 URL에는 고정 출처만 넣는다. 자동 추적을 켜면 첫 요청에 검색어가 붙을 수 있다.
+  const params = new URLSearchParams(location.search);
+  const source = params.getAll('src').length === 1 ? params.get('src') : '';
+  const group = source === 'powerlink_a' || source === 'powerlink_b';
+  const ad = hospitalPage && group ? source : '';
+  const tracking = hospitalPage && [...params.keys()].some(key => key.startsWith('n_'));
+  if (tracking) {
+    const clean = new URL(location.href);
+    for (const key of [...clean.searchParams.keys()]) {
+      if (key.startsWith('n_')) clean.searchParams.delete(key);
+    }
+    try { history.replaceState(history.state, '', clean); } catch {}
+  }
   const SRC = (() => {
     try {
+      if (ad) {
+        sessionStorage.setItem('gc-src', ad);
+        return ad;
+      }
       const saved = sessionStorage.getItem('gc-src');
-      if (saved) return saved;
-      let v = new URLSearchParams(location.search).get('src') || '';
+      // 표식 없는 내부 이동은 유지하고, 별도 출처나 알 수 없는 광고는 이전 그룹에서 분리한다.
+      const wasAd = saved === 'powerlink_a' || saved === 'powerlink_b';
+      if (saved && !tracking && !(wasAd && params.has('src'))) return saved;
+      let v = group ? '' : source;
       if (!/^[a-z0-9][a-z0-9_-]{0,39}$/i.test(v)) {
         const r = document.referrer;
         const host = r ? new URL(r).hostname : '';
@@ -83,8 +104,19 @@
       }
       sessionStorage.setItem('gc-src', v);
       return v;
-    } catch { return ''; }
+    } catch { return ad || ''; }
   })();
+
+  // 전화 앱 전환을 기다리게 하지 않는다. 번호나 페이지 주소 없이 출처 부호만 보낸다.
+  if (hospitalPage && (SRC === 'powerlink_a' || SRC === 'powerlink_b')) {
+    document.addEventListener('click', e => {
+      if (!e.isTrusted || !e.target.closest('a[href^="tel:"]')) return;
+      fetch(new URL('/call', ENDPOINT), {
+        method: 'POST', body: JSON.stringify({ src: SRC }), keepalive: true,
+        credentials: 'omit', referrerPolicy: 'no-referrer',
+      }).catch(() => {});
+    }, true);
+  }
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -98,7 +130,7 @@
     if (local) { msg.textContent = ERR[local]; return; }
     submit.disabled = true; msg.textContent = '보내는 중입니다…';
     try {
-      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const r = await fetch(ENDPOINT, { method: 'POST', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) { form.hidden = true; done.hidden = false; done.querySelector('.c-ok').focus(); return; }
       msg.textContent = ERR[j.error] || `전송하지 못했습니다. 전화(${PHONES[data.service] || PHONES.hospital})로 문의해 주세요.`;
