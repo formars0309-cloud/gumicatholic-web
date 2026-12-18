@@ -74,6 +74,18 @@ body.home{--wrap:1080px;--accent:#80603f;--rule:#e3d5c1;font-size:17px;line-heig
 .home .facts-table small{display:block;margin-top:4px;font-size:14.5px;font-weight:400;line-height:1.65;color:var(--ink-2)}
 .home .facts-table a{text-underline-offset:4px;text-decoration-color:#bf9f77}
 
+/* 김천·칠곡 입원과 면회 안내 */
+.home .visit-info{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px}
+.home .visit-info>div{border-top:2px solid var(--ink);padding-top:18px}
+.home .visit-info h3{font:700 21px/1.5 var(--serif);margin:0}
+.home .visit-info p{margin:12px 0 0;color:var(--ink-2)}
+.home .visit-routes{display:flex;flex-wrap:wrap;gap:8px}
+.home .visit-routes a{padding:10px 14px;border:1px solid var(--accent);border-radius:8px;text-decoration:none;font-size:16px;font-weight:600}
+.home .visit-routes a:hover{background:var(--ink);color:white}
+.home .visit-info small{display:block;margin-top:8px;color:var(--ink-2)}
+@media(max-width:799px){.home .visit-info{grid-template-columns:1fr}}
+@media(max-width:380px){.home .visit-routes a{padding:10px 8px;font-size:15px}}
+
 /* ---------- 문답·접는 안내 ---------- */
 .home .qa{border-top:2px solid var(--ink)}
 .home .q-group{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 32px;border-bottom:1px solid #c9ad88}
