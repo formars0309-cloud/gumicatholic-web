@@ -1,0 +1,38 @@
+/* 대문과 같은 전화 라벨과 접수 배지. 시간 전환은 topics.js가 담당한다. */
+.call[href^="tel:"]:not([hidden]),.pc .call[href^="tel:"]:not([hidden]){
+  display:grid;grid-template-columns:auto auto;align-content:center;gap:0 12px;
+  line-height:1.25;font-size:16px;font-weight:630
+}
+.call[href^="tel:"] b,.pc .call[href^="tel:"] b{
+  grid-column:1/-1;font-size:23px;letter-spacing:-.015em
+}
+.call small,.dock button small,.dock a span{
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  font-size:14px;font-weight:570;line-height:1.35;white-space:nowrap
+}
+.call[href^="tel:"] small{grid-area:1/2}
+.call small svg,.pc .call small svg,.dock svg{width:1.12em;height:1.12em;stroke-width:2}
+.call[data-consult] small,.dock button small{
+  background:#253b5e;color:white;border-radius:30px;padding:4px 10px;letter-spacing:-.02em
+}
+.call:not([hidden])+p+.online:not([hidden]){margin-top:15px}
+.topic .apply .call,.dock button,.dock a[href^="tel:"]{
+  background:#f5f3ef url(pearl.svg?v=20261219) center/100% 100% no-repeat;
+  border:1px solid #b2abb6;color:#182e50;
+  box-shadow:inset 0 0 0 1.5px #ffffffef,inset 0 -3px 5px #8b7c982b,0 1px #cfc8c8,0 2px #b1aab6,0 6px 12px -3px #40365347
+}
+.dock{gap:8px;grid-template-columns:1.25fr 1.15fr .85fr}
+.dock button,.dock a[href^="tel:"]{border-radius:16px;min-height:54px}
+.dock button small{width:fit-content;margin:1px auto 0;padding:2px 8px;font-size:12px}
+.dock a span{font-size:inherit;font-weight:660}
+.dock a+a{border:0}
+.dock :is(button,a[href^="tel:"]):active{box-shadow:inset 0 3px 7px #243d5954}
+@media(max-width:440px){
+  .call[data-consult] small{padding:3px 8px;font-size:13px}
+  .apply .call[data-consult]{padding:6px 12px;font-size:16px}
+}
+@media(max-width:359px){
+  .call[data-consult]{font-size:15px;gap:5px}
+  .call[data-consult]>svg{display:none}
+  .dock{gap:5px;font-size:14px}
+}

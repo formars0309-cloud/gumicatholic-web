@@ -104,7 +104,6 @@ h1 span{display:block;font-size:.46em;font-weight:460;letter-spacing:.01em;color
 .call small{padding:4px 10px;background:#253b5e;border-radius:30px;color:white;font-size:14px;letter-spacing:-.02em}
 .dock a:active,.consult .c-submit:active{box-shadow:inset 0 3px 7px #243d5954}
 @media(min-width:900px){
-  .phone-tip{grid-area:2/1}
   #reply{grid-area:2/2}
   .hours{grid-area:2/3}
 }
@@ -149,7 +148,7 @@ footer{border-top:1px solid var(--line);justify-content:space-between;padding:11
   .call{grid-row:2;min-height:46px;font-size:17px}
   .call small{font-size:13px;padding:3px 9px}
   .dock p{font-size:13px}
-  .phone-tip,.hours{display:none}
+  .hours{display:none}
   footer{border:0;padding:10px 0;font-size:clamp(12px,3.4vw,15px)}
 }
 @media(max-width:899.98px) and (orientation:portrait){
