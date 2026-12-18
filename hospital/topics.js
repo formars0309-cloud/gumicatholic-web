@@ -13,7 +13,7 @@
     }
   });
 
-  // PC에는 원래 섹션이 그대로 있다. 휴대폰에서만 예전 주소를 주제별 안내에 연결한다.
+  // 두 화면에서 기존 주소를 같은 주제별 안내로 연결한다.
   const destinations = {
     'admission-guide': ['admission','admission-title','about','summary-title','tour','tour-title',
                         'q-general','q-care','q-dementia','q-which'],
@@ -25,17 +25,24 @@
   };
   const routes = new Map([
     ['dialysis','dialysis-guide/'], ['extra-title','cost/'], ['notice-rehab','rehab/'],
-    ['notice-rehab-title','rehab/'], ['faq','#questions'], ['faq-title','#questions'],
-    ['pick-title','#guide'], ['hero-title','#headline']
+    ['notice-rehab-title','rehab/']
   ]);
   for (const [page, ids] of Object.entries(destinations)) {
     for (const id of ids) routes.set(id, page + '/#' + id);
   }
+  // 문답과 제목은 현재 화면에서 실제로 보이는 요소를 가리킨다.
+  const compact = new Map([['faq','#questions'], ['faq-title','#questions'],
+    ['pick-title','#guide'], ['guide-title','#guide'], ['hero-title','#headline'], ['message','#headline']]);
+  const desktop = new Map([['questions','#faq'], ['guide','#guide-title'],
+    ['pick-title','#guide-title'], ['hero-title','#message'], ['headline','#message']]);
   function follow() {
     const id = location.hash.slice(1);
-    if (!id || (home && !mobile.matches)) return;
-    if (home && routes.has(id)) {
-      const destination = new URL(routes.get(id), location.href);
+    const faq = home && !mobile.matches && ['faq', 'faq-title', 'questions'].includes(id);
+    if (home) document.querySelector('.more').classList.toggle('show-faq', faq);
+    if (!id) return;
+    const route = routes.get(id) || (mobile.matches ? compact : desktop).get(id);
+    if (home && route) {
+      const destination = new URL(route, location.href);
       if (destination.pathname !== location.pathname) {
         const params = new URLSearchParams(location.search);
         const src = params.get('src');
@@ -50,6 +57,7 @@
     }
     const target = document.getElementById(location.hash.slice(1));
     if (!target) return;
+    if (faq) document.querySelector('#faq .faq-all').open = true;
     const disclosure = target.closest('details');
     if (disclosure) disclosure.open = true;
     target.scrollIntoView();
@@ -77,16 +85,16 @@
   let timer;
   function refreshContact() {
     clearTimeout(timer);
-    if (!mobile.matches) return;
     const now = new Date();
     const phone = phoneHours(now);
-    for (const link of home.querySelectorAll('.contact .call')) {
-      link.hidden = link.nextElementSibling.hidden = phone === link.classList.contains('online');
+    for (const link of document.querySelectorAll('.mobile .contact .call, .pc .action .call')) {
+      link.hidden = phone === link.classList.contains('online');
+      const note = link.nextElementSibling;
+      if (note?.matches('p')) note.hidden = link.hidden;
     }
     timer = setTimeout(refreshContact, 60000 - now.getTime() % 60000);
   }
   refreshContact();
-  mobile.addEventListener('change', refreshContact);
   window.addEventListener('pageshow', refreshContact);
   document.addEventListener('visibilitychange', refreshContact);
 })();
