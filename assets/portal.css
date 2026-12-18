@@ -96,7 +96,7 @@ h1 span{display:block;font-size:.46em;font-weight:460;letter-spacing:.01em;color
 .tel svg,.call small svg{width:1.12em;height:1.12em;stroke-width:2}
 .tel b{grid-column:1/-1;font-size:23px;letter-spacing:-.015em;line-height:1.22}
 .call,.tel,.consult .c-submit{
-  background:#f5f3ef url(../hospital/pearl.svg) center/100% 100% no-repeat;
+  background:#f5f3ef url(../hospital/pearl.svg?v=20261219) center/100% 100% no-repeat;
   border:1px solid #b2abb6;color:#182e50;border-radius:50px;
   box-shadow:inset 0 0 0 1.5px #ffffffef,inset 0 -3px 5px #8b7c982b,0 1px #cfc8c8,0 2px #b1aab6,0 6px 12px -3px #40365347;
 }

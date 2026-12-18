@@ -204,7 +204,7 @@ address{font-style:normal}
   .menu nav{box-shadow:0 12px 38px #25314b30}
   .call{
     color:#182e50;border:1px solid #b2abb6;
-    background:#f5f3ef url(pearl.svg) center/100% 100% no-repeat;
+    background:#f5f3ef url(pearl.svg?v=20261219) center/100% 100% no-repeat;
     box-shadow:inset 0 0 0 1.5px #ffffffef,inset 0 -3px 5px #8b7c982b,
       0 1px #cfc8c8,0 2px #b1aab6,0 6px 12px -3px #40365347;
   }
